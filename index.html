@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+  <title>Lisa Hakhoff — Portfolio Galaxy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --purple: #8d72ff;
+      --blue:   #6ec5ff;
+      --green:  #72ffb0;
+      --orange: #ffc15e;
+      --red:    #ff725e;
+      --pink:   #ff72c8;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      overflow-x: hidden;
+      font-family: 'DM Sans', sans-serif;
+      background: radial-gradient(ellipse at 20% 20%, #1a1060 0%, #0a0520 40%, #02040a 100%);
+      color: white;
+      height: 1000vh;
+    }
+    @media (max-width: 768px) { body { height: 100dvh; overflow: hidden; } }
+    canvas { position:fixed; inset:0; z-index:1; }
+
+    /* ── HUD ── */
+    .hud { position:fixed; top:2vw; left:2vw; z-index:20; pointer-events:none; }
+    .logo { display:flex; align-items:center; gap:0.8vw; margin-bottom:0.4vw; }
+    .logo-icon { width:clamp(26px,2.2vw,36px); height:clamp(26px,2.2vw,36px); border-radius:50%; border:2px solid var(--purple); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .logo-icon svg { width:55%; height:55%; }
+    .hud h1 { font-family:'Syne',sans-serif; font-size:clamp(0.95rem,1.8vw,2.4rem); font-weight:800; letter-spacing:-0.5px; }
+    .hud p { max-width:22vw; line-height:1.6; opacity:0.6; font-size:clamp(0.6rem,0.8vw,0.95rem); }
+    @media(max-width:768px){ .hud{top:14px;left:14px;} .hud p{display:none;} .logo{gap:8px;} }
+
+    /* ── LANG TOGGLE ── */
+    .lang-toggle { position:fixed; top:2vw; right:2vw; z-index:25; display:flex; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.13); border-radius:999px; overflow:hidden; backdrop-filter:blur(12px); }
+    .lang-toggle button { background:none; border:none; color:rgba(255,255,255,0.5); font-family:'Syne',sans-serif; font-size:clamp(0.6rem,0.75vw,0.9rem); font-weight:700; letter-spacing:1px; padding:0.45vw 0.9vw; cursor:pointer; transition:all .25s; min-width:40px; min-height:34px; }
+    .lang-toggle button.active { background:var(--purple); color:white; border-radius:999px; }
+    @media(max-width:768px){ .lang-toggle{top:14px;right:14px;} .lang-toggle button{padding:7px 13px;} }
+
+    /* ── RIGHT NAV ── */
+    .planet-list { position:fixed; right:2vw; top:50%; transform:translateY(-50%); width:16vw; z-index:20; background:rgba(7,10,25,0.72); backdrop-filter:blur(22px); border:1px solid rgba(255,255,255,0.09); border-radius:1.4vw; padding:0.9vw; display:flex; flex-direction:column; gap:0.25vw; }
+    .planet-item { display:flex; align-items:center; gap:0.75vw; padding:0.55vw 0.65vw; border-radius:0.9vw; opacity:0.38; transition:all .4s; cursor:pointer; border:1px solid transparent; }
+    .planet-item:hover { opacity:0.72; }
+    .planet-item.active { opacity:1; background:rgba(141,114,255,0.12); border-color:rgba(141,114,255,0.22); transform:translateX(-0.3vw); }
+    .planet-dot { width:clamp(26px,2.4vw,36px); height:clamp(26px,2.4vw,36px); border-radius:50%; flex-shrink:0; border:2px solid rgba(255,255,255,0.1); object-fit:cover; display:block; }
+    .planet-info h4 { font-size:clamp(0.62rem,0.78vw,0.98rem); font-weight:700; font-family:'Syne',sans-serif; }
+    .planet-info p  { font-size:clamp(0.52rem,0.62vw,0.8rem); opacity:0.5; }
+    @media(max-width:1000px){ .planet-list{display:none;} }
+
+    /* ── BOTTOM INFO PANEL ── */
+    .planet-panel { transition:opacity .4s ease; position:fixed; bottom:clamp(76px,8.5vw,125px); left:2vw; width:clamp(290px,35vw,540px); z-index:30; background:rgba(7,10,25,0.78); backdrop-filter:blur(24px); border-radius:1.4vw; border:1px solid rgba(255,255,255,0.09); padding:clamp(14px,1.6vw,26px) clamp(16px,1.8vw,28px); }
+    @media(max-width:768px){ .planet-panel{left:12px;right:12px;width:auto;bottom:86px;border-radius:18px;max-height:52dvh;overflow-y:auto;} }
+    .current-stop { color:var(--purple); font-size:clamp(0.48rem,0.58vw,0.76rem); letter-spacing:2.5px; text-transform:uppercase; margin-bottom:0.5vw; font-weight:600; }
+    .panel-header { display:flex; align-items:flex-start; gap:0.7vw; margin-bottom:0.55vw; flex-wrap:wrap; }
+    .planet-panel h2 { font-family:'Syne',sans-serif; font-size:clamp(1rem,1.7vw,2.4rem); font-weight:800; letter-spacing:-0.5px; line-height:1.1; }
+    .year-tag { font-family:'Syne',sans-serif; font-size:clamp(0.58rem,0.68vw,0.86rem); font-weight:700; opacity:0.38; letter-spacing:1px; margin-left:auto; padding-top:3px; }
+
+    /* badges */
+    .badge-row { display:flex; flex-wrap:wrap; gap:0.35vw; margin-bottom:0.7vw; }
+    .badge { font-size:clamp(0.52rem,0.62vw,0.8rem); padding:0.22vw 0.65vw; border-radius:999px; font-weight:600; white-space:nowrap; }
+    .badge.s-voltooid  { background:rgba(114,255,176,0.14); color:var(--green); border:1px solid rgba(114,255,176,0.28); }
+    .badge.s-actief    { background:rgba(141,114,255,0.14); color:var(--purple); border:1px solid rgba(141,114,255,0.28); }
+    .badge.s-locked    { background:rgba(255,255,255,0.06); color:rgba(255,255,255,0.42); border:1px solid rgba(255,255,255,0.1); }
+    .badge.t-fullstack { background:rgba(255,193,94,0.13); color:var(--orange); border:1px solid rgba(255,193,94,0.28); }
+    .badge.t-team      { background:rgba(110,197,255,0.13); color:var(--blue); border:1px solid rgba(110,197,255,0.28); }
+    .badge.t-ux        { background:rgba(255,114,200,0.13); color:var(--pink); border:1px solid rgba(255,114,200,0.28); }
+    .badge.t-researcher{ background:rgba(141,114,255,0.13); color:var(--purple); border:1px solid rgba(141,114,255,0.28); }
+    .badge.t-backend   { background:rgba(114,255,176,0.13); color:var(--green); border:1px solid rgba(114,255,176,0.28); }
+    .badge.t-duo       { background:rgba(255,114,94,0.13); color:var(--red); border:1px solid rgba(255,114,94,0.28); }
+    @media(max-width:768px){ .badge{padding:3px 9px;font-size:0.63rem;} .badge-row{gap:5px;} }
+
+    .planet-panel p.desc { line-height:1.7; opacity:0.72; margin-bottom:0.8vw; font-size:clamp(0.67rem,0.82vw,1rem); }
+
+    /* tech stack */
+    .tech-stack { display:flex; gap:0.45vw; margin-bottom:0.85vw; flex-wrap:wrap; align-items:center; }
+    .tech-icon{
+      width:32px;
+      height:32px;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      border-radius:8px;
+
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+
+      transition:.2s ease;
+    }
+
+    .tech-icon:hover{
+      transform:translateY(-2px);
+      border-color:currentColor;
+      box-shadow:0 0 12px color-mix(in srgb, currentColor 40%, transparent);
+    }
+
+    .tech-icon img{
+      width:18px;
+      height:18px;
+
+      object-fit:contain;
+
+      filter: drop-shadow(0 0 4px currentColor);
+    }
+
+    /* links row */
+    .links-row { display:flex; flex-wrap:wrap; gap:0.45vw; margin-top:0.1vw; }
+    .link-btn { display:inline-flex; align-items:center; gap:0.4vw; padding:0.32vw 0.75vw; border-radius:999px; font-size:clamp(0.52rem,0.65vw,0.84rem); font-weight:600; cursor:pointer; text-decoration:none; transition:all .2s; border:1px solid rgba(255,255,255,0.14); color:rgba(255,255,255,0.7); background:rgba(255,255,255,0.06); }
+    .link-btn:hover { background:rgba(255,255,255,0.12); color:white; }
+    .link-btn.live { background:var(--purple); border-color:var(--purple); color:white; }
+    .link-btn.live:hover { opacity:0.85; }
+    .link-btn svg { width:clamp(10px,0.9vw,14px); height:clamp(10px,0.9vw,14px); }
+    @media(max-width:768px){ .link-btn{padding:5px 11px;font-size:0.62rem;} .links-row{gap:5px;} }
+
+    /* screenshots */
+    .screenshots { display:flex; gap:0.6vw; margin-top:0.85vw; overflow:hidden; }
+    .screenshots img { flex:1; height:clamp(50px,6.5vw,92px); object-fit:cover; border-radius:0.75vw; cursor:pointer; transition:transform .25s,box-shadow .25s; border:1px solid rgba(255,255,255,0.06); }
+    .screenshots img:hover { transform:scale(1.04); box-shadow:0 0 16px rgba(110,197,255,.22); }
+    @media(max-width:768px){ .screenshots{gap:6px;} .screenshots img{height:56px;border-radius:8px;} }
+
+    /* ── PROJECT DETAIL MODAL ── */
+    .modal-overlay { position:fixed; inset:0; z-index:99990; background:rgba(2,4,10,0.88); backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:center; padding:16px; opacity:0; pointer-events:none; transition:opacity .3s; }
+    .modal-overlay.active { opacity:1; pointer-events:auto; }
+    .modal-box { position:relative; width:100%; max-width:700px; max-height:90dvh; overflow-y:auto; background:rgba(10,14,35,0.97); border:1px solid rgba(255,255,255,0.1); border-radius:20px; display:flex; flex-direction:column; }
+    .modal-box::-webkit-scrollbar { width:4px; } .modal-box::-webkit-scrollbar-thumb { background:rgba(141,114,255,.3); border-radius:2px; }
+    .modal-hero { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:18px 18px 0 0; display:block; background:rgba(255,255,255,.04); }
+    .modal-hero-placeholder { width:100%; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-size:5rem; font-weight:800; opacity:0.07; flex-shrink:0; }
+    .modal-body { padding:clamp(20px,2.5vw,40px); display:flex; flex-direction:column; gap:20px; }
+    .modal-close { position:absolute; top:14px; right:14px; width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,.15); background:rgba(10,14,35,.9); color:white; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center; transition:.2s; z-index:5; }
+    .modal-close:hover { background:rgba(255,80,80,.2); }
+    .modal-title-row { display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+    .modal-title-row h2 { font-family:'Syne',sans-serif; font-size:clamp(1.4rem,2.5vw,2.2rem); font-weight:800; letter-spacing:-0.5px; }
+    .modal-year { font-family:'Syne',sans-serif; font-size:0.85rem; opacity:0.4; margin-top:5px; }
+    .modal-section-label { font-size:0.7rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; opacity:0.45; margin-bottom:10px; }
+    .modal-desc { line-height:1.8; opacity:0.8; font-size:clamp(0.85rem,1vw,1.05rem); }
+    .modal-tech-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .modal-tech-chip { display:flex; align-items:center; gap:7px; padding:7px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.04); font-size:0.82rem; }
+    .modal-research { line-height:1.75; opacity:0.72; font-size:0.88rem; font-style:italic; border-left:2px solid rgba(141,114,255,.4); padding-left:14px; }
+    .modal-screens { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .modal-screens img { width:100%; border-radius:10px; object-fit:cover; border:1px solid rgba(255,255,255,.07); cursor:pointer; transition:.2s; }
+    .modal-screens img:hover { transform:scale(1.02); }
+    .modal-links { display:flex; flex-wrap:wrap; gap:10px; }
+    .modal-link { display:inline-flex; align-items:center; gap:7px; padding:9px 18px; border-radius:999px; font-size:0.84rem; font-weight:600; text-decoration:none; transition:.2s; }
+    .modal-link.github,.modal-link.gitlab { border:1px solid rgba(255,255,255,.15); color:rgba(255,255,255,.8); background:rgba(255,255,255,.06); }
+    .modal-link.github:hover,.modal-link.gitlab:hover { background:rgba(255,255,255,.13); color:white; }
+    .modal-link.live { background:var(--purple); color:white; }
+    .modal-link.live:hover { opacity:.85; }
+    @media(max-width:600px){ .modal-screens{grid-template-columns:1fr;} }
+
+    /* ── LIGHTBOX ── */
+    .lightbox-overlay { position:fixed; inset:0; z-index:99999; background:rgba(2,4,10,.92); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .3s; }
+    .lightbox-overlay.active { opacity:1; pointer-events:auto; }
+    .lightbox-inner { position:relative; max-width:min(88vw,1000px); max-height:82dvh; }
+    .lightbox-inner img { max-width:100%; max-height:82dvh; object-fit:contain; border-radius:14px; display:block; }
+    .lb-btn { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); color:white; width:42px; height:42px; border-radius:50%; cursor:pointer; font-size:1.25rem; backdrop-filter:blur(12px); display:flex; align-items:center; justify-content:center; transition:.2s; }
+    .lb-btn:hover { background:rgba(141,114,255,.25); }
+    .lb-prev { left:-54px; } .lb-next { right:-54px; }
+    .lb-close { position:absolute; top:-46px; right:0; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); color:white; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:0.95rem; display:flex; align-items:center; justify-content:center; transition:.2s; }
+    .lb-close:hover { background:rgba(255,80,80,.25); }
+
+    /* ── SCROLL HINT ── */
+    .scroll-hint { position:fixed; bottom:12vw; left:50%; transform:translateX(-50%); z-index:20; display:flex; flex-direction:column; align-items:center; gap:8px; opacity:.48; font-size:clamp(.58rem,.72vw,.9rem); animation:fadeHint 3s ease 2s forwards; }
+    .mouse { width:22px; height:34px; border:2px solid rgba(255,255,255,.42); border-radius:11px; display:flex; justify-content:center; padding-top:5px; }
+    .wheel { width:3px; height:6px; background:white; border-radius:2px; animation:scrollWheel 1.4s ease infinite; }
+    @keyframes scrollWheel { 0%{opacity:1;transform:translateY(0)} 100%{opacity:0;transform:translateY(6px)} }
+    @keyframes fadeHint { 0%{opacity:.48} 100%{opacity:0;pointer-events:none} }
+    @media(max-width:768px){ .scroll-hint{display:none;} }
+
+    /* ── SWIPE HINT ── */
+    .swipe-hint { display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:20; flex-direction:column; align-items:center; gap:10px; opacity:.52; font-size:.72rem; letter-spacing:1px; text-transform:uppercase; animation:fadeHint 3s ease 2.5s forwards; pointer-events:none; }
+    .swipe-arrows { font-size:1.6rem; animation:swipePulse 1.5s ease infinite; }
+    @keyframes swipePulse { 0%,100%{transform:translateX(-4px);opacity:.6} 50%{transform:translateX(4px);opacity:1} }
+    @media(max-width:768px){ .swipe-hint{display:flex;} }
+
+    /* ── DRAG HINT ── */
+    .drag-hint { position:fixed; top:5vw; right:2vw; z-index:20; font-size:clamp(.55rem,.7vw,.88rem); opacity:.38; letter-spacing:.5px; display:flex; align-items:center; gap:.4vw; }
+    @media(max-width:768px){ .drag-hint{display:none;} }
+
+    /* ── MOBILE NAV ── */
+    .mobile-nav { display:none; position:fixed; bottom:14px; left:50%; transform:translateX(-50%); z-index:35; gap:14px; align-items:center; }
+    .mobile-nav button { width:46px; height:46px; border-radius:50%; border:1px solid rgba(255,255,255,.14); background:rgba(7,10,25,.82); backdrop-filter:blur(16px); color:white; font-size:1.25rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:.2s; -webkit-tap-highlight-color:transparent; }
+    .mobile-nav button:active { transform:scale(.92); background:rgba(141,114,255,.25); }
+    .mobile-nav button:disabled { opacity:.28; }
+    .planet-counter { font-family:'Syne',sans-serif; font-size:.82rem; font-weight:700; opacity:.6; min-width:36px; text-align:center; }
+    @media(max-width:768px){ .mobile-nav{display:flex;} }
+
+    /* ── PROGRESS BAR ── */
+    .progress-bar { position:fixed; bottom:0; left:0; right:0; height:clamp(68px,8vw,118px); z-index:25; display:flex; align-items:center; justify-content:center; background:linear-gradient(to top,rgba(2,4,10,.92) 0%,transparent 100%); pointer-events:none; }
+    .progress-inner { display:flex; align-items:center; gap:0; pointer-events:none; }
+    .progress-planet { display:flex; flex-direction:column; align-items:center; gap:5px; }
+    .prog-dot { width:clamp(26px,2.6vw,40px); height:clamp(26px,2.6vw,40px); border-radius:50%; border:2px solid rgba(255,255,255,.1); transition:all .4s; flex-shrink:0; object-fit:cover; display:block; }
+    .progress-planet.active .prog-dot { border-color:var(--purple); box-shadow:0 0 16px rgba(141,114,255,.65); transform:scale(1.18); }
+    .progress-planet span { font-size:clamp(.48rem,.62vw,.82rem); opacity:.38; white-space:nowrap; transition:opacity .4s; max-width:clamp(48px,4.5vw,72px); text-align:center; overflow:hidden; text-overflow:ellipsis; }
+    .progress-planet.active span { opacity:1; color:var(--purple); }
+    .progress-line { width:clamp(18px,3.8vw,56px); height:2px; background:rgba(141,114,255,.16); margin-bottom:clamp(16px,1.7vw,26px); }
+    .progress-line.done { background:rgba(141,114,255,.52); }
+    @media(max-width:768px){ .progress-bar{display:none;} }
+
+    /* ── MOBILE DOTS ── */
+    .mobile-dots { display:none; position:fixed; top:14px; left:50%; transform:translateX(-50%); z-index:25; gap:5px; }
+    .mobile-dot-item { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.22); transition:all .3s; }
+    .mobile-dot-item.active { background:var(--purple); box-shadow:0 0 7px var(--purple); width:16px; border-radius:3px; }
+    @media(max-width:768px){ .mobile-dots{display:flex;} }
+
+    /* ── MORE DETAILS BUTTON ── */
+    .details-btn { display:inline-flex; align-items:center; gap:0.4vw; margin-top:0.6vw; padding:0.3vw 0.8vw; border-radius:999px; font-size:clamp(.52rem,.65vw,.84rem); font-weight:600; cursor:pointer; border:1px solid rgba(141,114,255,.35); color:var(--purple); background:rgba(141,114,255,.1); transition:.2s; }
+    .details-btn:hover { background:rgba(141,114,255,.22); }
+    .details-btn svg { width:clamp(9px,.85vw,13px); height:clamp(9px,.85vw,13px); }
+    @media(max-width:768px){ .details-btn{padding:5px 12px;font-size:.62rem;margin-top:6px;} }
+
+    /* ── LOADING SCREEN ── */
+    #loadingScreen {
+      position:fixed; inset:0; z-index:99999;
+      background: radial-gradient(ellipse at 30% 30%, #1a1060 0%, #0a0520 45%, #02040a 100%);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(16px,2vw,32px);
+      transition: opacity 0.8s ease;
+    }
+    #loadingScreen.fade-out { opacity:0; pointer-events:none; }
+    .loading-stars { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+    .loading-star { position:absolute; width:2px; height:2px; background:white; border-radius:50%; animation:twinkle var(--d,3s) ease infinite var(--delay,0s); opacity:0; }
+    @keyframes twinkle { 0%,100%{opacity:0} 50%{opacity:var(--op,0.8)} }
+    .loading-rocket-wrap { display:flex; flex-direction:column; align-items:center; animation:rocketHover 2s ease-in-out infinite; }
+    @keyframes rocketHover { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+    .loading-rocket { font-size:clamp(3rem,5.5vw,5rem); filter:drop-shadow(0 0 18px rgba(141,114,255,0.75)) drop-shadow(0 0 40px rgba(110,197,255,0.45)); transform:rotate(-45deg); }
+    .rocket-trail { width:3px; height:clamp(28px,3.5vw,50px); background:linear-gradient(to bottom,rgba(110,197,255,0.9),transparent); border-radius:2px; margin-top:-4px; filter:blur(2px); animation:trailPulse 0.65s ease-in-out infinite alternate; }
+    @keyframes trailPulse { 0%{opacity:0.5;height:clamp(18px,2.5vw,36px)} 100%{opacity:1;height:clamp(36px,4.5vw,58px)} }
+    .loading-title { font-family:'Syne',sans-serif; font-size:clamp(1.4rem,2.8vw,2.8rem); font-weight:800; letter-spacing:-1px; background:linear-gradient(135deg,#fff 0%,#8d72ff 50%,#6ec5ff 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .loading-sub { font-size:clamp(0.62rem,0.9vw,0.95rem); opacity:0.4; letter-spacing:2px; text-transform:uppercase; }
+    .loading-bar-wrap { width:clamp(150px,18vw,260px); height:3px; background:rgba(255,255,255,0.08); border-radius:2px; overflow:hidden; }
+    .loading-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--purple),var(--blue)); border-radius:2px; transition:width 0.25s ease; }
+    .loading-tip { font-size:clamp(0.58rem,0.72vw,0.84rem); opacity:0.3; font-style:italic; }
+
+    /* ── ABOUT PANEL ── */
+    .about-panel { position:fixed; bottom:clamp(76px,8.5vw,125px); left:2vw; width:clamp(290px,38vw,580px); z-index:30; background:rgba(7,10,25,0.82); backdrop-filter:blur(24px); border-radius:1.4vw; border:1px solid rgba(255,255,255,0.09); padding:clamp(14px,1.6vw,26px) clamp(16px,1.8vw,28px); transition:opacity .5s ease,transform .5s ease; pointer-events:none; opacity:0; transform:translateY(10px); }
+    .about-panel.visible { opacity:1; pointer-events:auto; transform:translateY(0); }
+    @media(max-width:768px){ .about-panel{left:12px;right:12px;width:auto;bottom:86px;border-radius:18px;} }
+    .about-greeting { font-size:clamp(0.48rem,0.55vw,0.72rem); letter-spacing:2.5px; text-transform:uppercase; color:var(--purple); font-weight:600; margin-bottom:0.5vw; }
+    .about-panel h2 { font-family:'Syne',sans-serif; font-size:clamp(1rem,1.6vw,2.2rem); font-weight:800; letter-spacing:-0.5px; line-height:1.15; margin-bottom:0.35vw; }
+    .about-subtitle { font-family:'Syne',sans-serif; font-size:clamp(0.62rem,0.76vw,0.95rem); opacity:0.48; font-style:italic; margin-bottom:0.75vw; }
+    .about-desc { line-height:1.75; opacity:0.75; font-size:clamp(0.67rem,0.82vw,1rem); margin-bottom:0.5vw; }
+    .about-extra { line-height:1.7; opacity:0.52; font-size:clamp(0.62rem,0.75vw,0.92rem); margin-bottom:0.9vw; }
+    .about-chips { display:flex; flex-wrap:wrap; gap:0.38vw; }
+    .about-chip { font-size:clamp(0.5rem,0.6vw,0.78rem); padding:0.22vw 0.65vw; border-radius:999px; font-weight:600; background:rgba(141,114,255,0.12); color:var(--purple); border:1px solid rgba(141,114,255,0.28); }
+    .scroll-cta { margin-top:0.85vw; display:flex; align-items:center; gap:0.5vw; font-size:clamp(0.52rem,0.63vw,0.8rem); opacity:0.42; animation:ctaPulse 2s ease infinite; }
+    @keyframes ctaPulse { 0%,100%{opacity:0.28} 50%{opacity:0.58} }
+    @media(max-width:768px){ .about-chips{gap:5px;} .about-chip{padding:4px 10px;font-size:0.63rem;} .scroll-cta{font-size:0.6rem;} }
+
+    /* ── HUD BUTTONS ── */
+    .hud { pointer-events:none; }
+    .hud-actions { display:flex; gap:0.5vw; margin-top:0.55vw; pointer-events:auto; }
+    .hud-btn { display:inline-flex; align-items:center; gap:0.4vw; padding:0.28vw 0.72vw; border-radius:999px; font-size:clamp(0.5rem,0.62vw,0.8rem); font-weight:600; cursor:pointer; border:1px solid rgba(255,255,255,0.14); color:rgba(255,255,255,0.65); background:rgba(255,255,255,0.07); backdrop-filter:blur(10px); transition:.2s; white-space:nowrap; text-decoration:none; }
+    .hud-btn:hover { background:rgba(255,255,255,0.14); color:white; }
+    .hud-btn svg { width:clamp(9px,0.85vw,13px); height:clamp(9px,0.85vw,13px); flex-shrink:0; }
+    @media(max-width:768px){ .hud-actions{gap:6px;margin-top:5px;} .hud-btn{padding:5px 10px;font-size:0.6rem;} }
+
+    /* ── CONTACT MODAL ── */
+    .contact-overlay { position:fixed; inset:0; z-index:99990; background:rgba(2,4,10,0.88); backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:center; padding:16px; opacity:0; pointer-events:none; transition:opacity .3s; }
+    .contact-overlay.active { opacity:1; pointer-events:auto; }
+    .contact-box { position:relative; width:100%; max-width:460px; background:rgba(10,14,35,0.97); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:clamp(22px,2.6vw,42px); display:flex; flex-direction:column; gap:18px; }
+    .contact-close { position:absolute; top:14px; right:14px; width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.06); color:white; cursor:pointer; font-size:0.9rem; display:flex; align-items:center; justify-content:center; transition:.2s; }
+    .contact-close:hover { background:rgba(255,80,80,.2); }
+    .contact-label { font-size:0.6rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--purple); font-weight:600; }
+    .contact-box h2 { font-family:'Syne',sans-serif; font-size:clamp(1.3rem,2.2vw,2rem); font-weight:800; letter-spacing:-0.5px; margin-top:-4px; }
+    .contact-box p { line-height:1.75; opacity:0.65; font-size:clamp(0.8rem,0.95vw,1.05rem); }
+    .contact-links { display:flex; flex-direction:column; gap:9px; }
+    .contact-link { display:flex; align-items:center; gap:12px; padding:12px 15px; border-radius:12px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04); text-decoration:none; color:white; transition:.2s; }
+    .contact-link:hover { background:rgba(141,114,255,0.14); border-color:rgba(141,114,255,0.3); }
+    .contact-link-icon { width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1.05rem; }
+    .contact-link-text strong { display:block; font-size:0.86rem; font-weight:600; margin-bottom:2px; }
+    .contact-link-text span { font-size:0.73rem; opacity:0.48; }
+  </style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loadingScreen">
+  <div class="loading-stars" id="loadingStars"></div>
+  <div class="loading-rocket-wrap">
+    <div class="loading-rocket">🚀</div>
+    <div class="rocket-trail"></div>
+  </div>
+  <div class="loading-title">Lisa Hakhoff</div>
+  <div class="loading-sub nl">Portfolio Galaxy loading…</div>
+  <div class="loading-sub en" style="display:none">Loading Portfolio Galaxy…</div>
+  <div class="loading-bar-wrap"><div class="loading-bar-fill" id="loadingBar"></div></div>
+  <div class="loading-tip nl" id="loadingTip">Starting engines…</div>
+  <div class="loading-tip en" id="loadingTipEn" style="display:none">Firing up the engines…</div>
+</div>
+
+<!-- ABOUT PANEL (intro, before first project) -->
+<div class="about-panel" id="aboutPanel">
+  <div class="about-greeting">
+    <span class="nl">WELKOM IN MIJN GALAXY</span>
+    <span class="en" style="display:none">WELCOME TO MY GALAXY</span>
+  </div>
+  <h2>Building things that (usually) work</h2>
+  <div class="about-subtitle">Write code &gt; find bugs &gt; fix bugs &gt; repeat &gt; WIN!</div>
+  <p class="about-desc nl">HBO-ICT student met een afgerond MBO-4 Software Development diploma. Ik werk graag aan projecten waar ik kan groeien en experimenteren.</p>
+  <p class="about-desc en" style="display:none">HBO-ICT student with a completed MBO-4 Software Development degree. I enjoy working on things where I can improve and experiment.</p>
+  <p class="about-extra nl">Perfectie is niet vereist van tevoren, zolang het eindresultaat maar klopt.</p>
+  <p class="about-extra en" style="display:none">Perfection is not required upfront, as long as the end result is correct.</p>
+  <div class="about-chips">
+    <span class="about-chip">💻 Fullstack</span>
+    <span class="about-chip">🎨 UX Design</span>
+    <span class="about-chip">🔬 Researcher</span>
+    <span class="about-chip">🐱 Cat mom</span>
+    <span class="about-chip">🏋️ Gym</span>
+  </div>
+  <div class="scroll-cta">
+    <span class="nl">↓ Scroll om mijn projecten te ontdekken</span>
+    <span class="en" style="display:none">↓ Scroll to explore my projects</span>
+  </div>
+</div>
+
+<!-- HUD -->
+<div class="hud">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#8d72ff" stroke-width="2"/><ellipse cx="12" cy="12" rx="9" ry="4" stroke="#8d72ff" stroke-width="1.5" transform="rotate(35 12 12)"/></svg>
+    </div>
+    <h1>Lisa Hakhoff</h1>
+  </div>
+  <p class="nl">Scroll door mijn projecten.</p>
+  <p class="en" style="display:none">Scroll through my projects.</p>
+  <div class="hud-actions">
+    <button class="hud-btn" onclick="openAbout()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span class="nl">Over mij</span><span class="en" style="display:none">About</span>
+    </button>
+    <button class="hud-btn" onclick="openContact()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+      <span class="nl">Contact</span><span class="en" style="display:none">Contact</span>
+    </button>
+  </div>
+</div>
+
+<div class="lang-toggle">
+  <button id="btnNL" class="active" onclick="setLang('nl')">NL</button>
+  <button id="btnEN" onclick="setLang('en')">EN</button>
+</div>
+
+<div class="drag-hint">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M8 3L4 7l4 4M16 3l4 4-4 4M4 7h16"/></svg>
+  <span class="nl">L + R klik om te draaien</span>
+  <span class="en" style="display:none">L + R drag to rotate</span>
+</div>
+
+<div class="mobile-dots" id="mobileDots"></div>
+
+<div class="swipe-hint">
+  <div class="swipe-arrows">← →</div>
+  <span class="nl">Swipe om te navigeren</span>
+  <span class="en" style="display:none">Swipe to navigate</span>
+</div>
+
+<div class="planet-list" id="planetList"></div>
+
+<!-- INFO PANEL -->
+<div class="planet-panel">
+  <div class="current-stop">
+    <span class="nl">HUIDIG PROJECT</span>
+    <span class="en" style="display:none">CURRENT PROJECT</span>
+  </div>
+  <div class="panel-header">
+    <h2 id="planetTitle"></h2>
+    <span class="year-tag" id="planetYear"></span>
+  </div>
+  <div class="badge-row" id="badgeRow"></div>
+  <p class="desc" id="planetDescription"></p>
+  <div class="tech-stack" id="techStack"></div>
+  <div class="links-row" id="linksRow"></div>
+  <div class="screenshots" id="screenshots"></div>
+  <button class="details-btn" id="detailsBtn" onclick="openModal()">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4M8 5.5v.5"/></svg>
+    <span class="nl">Meer details</span>
+    <span class="en" style="display:none">More details</span>
+  </button>
+</div>
+
+<div class="scroll-hint">
+  <div class="mouse"><div class="wheel"></div></div>
+  <span class="nl">Scroll verder om te reizen</span>
+  <span class="en" style="display:none">Scroll to travel</span>
+</div>
+
+<div class="mobile-nav">
+  <button id="btnPrev" onclick="mobileNav(-1)">‹</button>
+  <div class="planet-counter" id="planetCounter">1 / 5</div>
+  <button id="btnNext" onclick="mobileNav(1)">›</button>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-inner" id="progressInner"></div>
+</div>
+
+<!-- PROJECT DETAIL MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-body">
+      <div class="modal-title-row">
+        <h2 id="modalTitle"></h2>
+        <span class="modal-year" id="modalYear"></span>
+      </div>
+      <div class="badge-row" id="modalBadges"></div>
+      <div>
+        <div class="modal-section-label nl">Beschrijving</div>
+        <div class="modal-section-label en" style="display:none">Description</div>
+        <p class="modal-desc" id="modalDesc"></p>
+      </div>
+      <div>
+        <div class="modal-section-label nl">Tech Stack</div>
+        <div class="modal-section-label en" style="display:none">Tech Stack</div>
+        <div class="modal-tech-row" id="modalTech"></div>
+      </div>
+      <div id="modalScreensBlock" style="display:none">
+        <div class="modal-section-label nl">Screenshots</div>
+        <div class="modal-section-label en" style="display:none">Screenshots</div>
+        <div class="modal-screens" id="modalScreens"></div>
+      </div>
+      <div class="modal-links" id="modalLinks"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <div class="lightbox-inner">
+    <button class="lb-btn lb-prev" id="lbPrev">‹</button>
+    <img id="lbImage" src="" alt="Screenshot" />
+    <button class="lb-btn lb-next" id="lbNext">›</button>
+    <button class="lb-close" id="lbClose">✕</button>
+  </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div class="contact-overlay" id="contactOverlay">
+  <div class="contact-box">
+    <button class="contact-close" onclick="closeContact()">✕</button>
+    <div class="contact-label">
+      <span class="nl">NEEM CONTACT OP</span>
+      <span class="en" style="display:none">GET IN TOUCH</span>
+    </div>
+    <h2 class="nl">Zeg hallo 👋</h2>
+    <h2 class="en" style="display:none">Say hello 👋</h2>
+    <p class="nl">Ik sta altijd open voor leuke projecten, stageplekken of gewoon een goed gesprek over code.</p>
+    <p class="en" style="display:none">I'm always open to interesting projects, internship opportunities, or just a good conversation about code.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:lisahakhoff@ziggo.nl">
+        <div class="contact-link-icon" style="background:rgba(255,114,94,0.15);color:var(--red);">✉️</div>
+        <div class="contact-link-text">
+          <strong>Email</strong>
+          <span>lisahakhoff@ziggo.nl</span>
+        </div>
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/lisa-hakhoff/" target="_blank" rel="noopener">
+        <div class="contact-link-icon" style="background:rgba(110,197,255,0.15);color:var(--blue);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.35-1.85 3.59 0 4.25 2.36 4.25 5.43v6.31zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.28V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+        </div>
+        <div class="contact-link-text">
+          <strong>LinkedIn</strong>
+          <span class="nl">https://www.linkedin.com/in/lisa-hakhoff</span>
+          <span class="en" style="display:none">https://www.linkedin.com/in/lisa-hakhoff</span>
+        </div>
+      </a>
+      <a class="contact-link" href="https://github.com/Loreen95" target="_blank" rel="noopener">
+        <div class="contact-link-icon" style="background:rgba(255,255,255,0.08);color:white;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.37.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        </div>
+        <div class="contact-link-text">
+          <strong>GitHub</strong>
+          <span class="nl">https://github.com/Loreen95</span>
+          <span class="en" style="display:none">https://github.com/Loreen95</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<canvas id="scene"></canvas>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.161/build/three.module.js";
+
+// ════════════════════════════════════════
+// LOADING SCREEN
+// ════════════════════════════════════════
+(function(){
+  // Generate twinkling stars
+  const container = document.getElementById("loadingStars");
+  for(let i=0;i<80;i++){
+    const s=document.createElement("div"); s.className="loading-star";
+    s.style.left=Math.random()*100+"%"; s.style.top=Math.random()*100+"%";
+    s.style.setProperty("--d",(2+Math.random()*3)+"s");
+    s.style.setProperty("--delay",(Math.random()*3)+"s");
+    s.style.setProperty("--op",(0.4+Math.random()*0.6)+"");
+    container.appendChild(s);
+  }
+
+  const bar = document.getElementById("loadingBar");
+  const tips_nl = ["Firing up the engines…","Loading star catalogue…","Calculating trajectory…","Checking all systems…","Ready for launch!"];
+  const tips_en = ["Firing up the engines…","Loading star catalogue…","Calculating trajectory…","Checking all systems…","Ready for launch!"];
+  const tipEl_nl = document.getElementById("loadingTip");
+  const tipEl_en = document.getElementById("loadingTipEn");
+  let step=0; const totalSteps=tips_nl.length;
+
+  function nextStep(){
+    if(step>=totalSteps) return;
+    bar.style.width=((step+1)/totalSteps*100)+"%";
+    tipEl_nl.innerText=tips_nl[step];
+    tipEl_en.innerText=tips_en[step];
+    step++;
+    if(step<totalSteps) setTimeout(nextStep, 600+Math.random()*300);
+    else setTimeout(()=>{ document.getElementById("loadingScreen").classList.add("fade-out"); setTimeout(()=>{ const ls=document.getElementById("loadingScreen"); if(ls)ls.remove(); },900); }, 500);
+  }
+  setTimeout(nextStep, 400);
+})();
+
+// ════════════════════════════════════════
+// CONTACT & ABOUT MODAL
+// ════════════════════════════════════════
+window.openContact = function(){ document.getElementById("contactOverlay").classList.add("active"); document.body.style.overflow="hidden"; };
+window.closeContact = function(){ document.getElementById("contactOverlay").classList.remove("active"); document.body.style.overflow=""; };
+document.addEventListener("DOMContentLoaded",()=>{
+  document.getElementById("contactOverlay")?.addEventListener("click",e=>{ if(e.target===e.currentTarget) window.closeContact(); });
+});
+
+window.openAbout = function(){
+  jumpToPlanet(0); // intro planet is always index 0
+};
+
+// ════════════════════════════════════════
+// LANGUAGE
+// ════════════════════════════════════════
+let currentLang = 'nl';
+window.setLang = function(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.nl').forEach(el => el.style.display = lang==='nl'?'':'none');
+  document.querySelectorAll('.en').forEach(el => el.style.display = lang==='en'?'':'none');
+  document.getElementById('btnNL').classList.toggle('active', lang==='nl');
+  document.getElementById('btnEN').classList.toggle('active', lang==='en');
+  updatePanel(currentPanelIndex, true);
+  if(document.getElementById('modalOverlay').classList.contains('active')) openModal();
+};
+
+// ════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════
+const roadmap = [
+  {
+    title: "Intro",
+    isIntro: true,
+    year: "",
+    status: null,
+    tags: [],
+    desc: { nl: "", en: "" },
+    longDesc: { nl: "", en: "" },
+    research: null,
+    tech: [],
+    github: null, gitlab: null, live: null,
+    glow: "#5fd4ff", color: "#0e3550", size: 7.5,
+    texture: "./textures/pandora_day.png",
+    position: {x: -10, y: 0, z: 10},
+    screenshots: []
+  },
+  {
+    title: "Linder",
+    isIntro: false,
+    year: "2026",
+    status: "Voltooid",
+    tags: ["Fullstack","UX-Design","Team","Researcher"],
+    desc: {
+      nl: "Matchmaking voor studenten om van en met elkaar te leren...",
+      en: "Matchmaking for students to learn with and from each other..."
+    },
+    longDesc: {
+      nl: "Verantwoordelijk voor UX-onderzoek, het ontwerpen van de interface in Figma en de ontwikkeling van de mobiele applicatie met React Native en Expo.",
+      en: "Responsible for UX research, designing the interface in Figma and developing the mobile application using React Native and Expo."
+    },
+    tech: ["figma","rn","expo","ts","sb","pgsql"],
+    github: null, gitlab: null, live: null,
+    glow: "#5bff98", color: "#0e3020", size: 7,
+    texture: "./textures/panem_day.png",
+    position: {x: 0, y:-4, z:-40},
+    screenshots: ["./screenshots/linder.jpg", "./screenshots/linder (1).jpg", "./screenshots/linder (2).jpg", "./screenshots/linder (3).jpg", "./screenshots/linder (4).jpg", "./screenshots/linder (5).jpg", "./screenshots/linder (6).jpg", "./screenshots/linder (7).jpg", "./screenshots/linder (8).jpg", "./screenshots/linder (9).jpg"]
+  },
+  {
+    title: "LucaStars Webshop",
+    isIntro: false,
+    year: "2025",
+    status: "Voltooid",
+    tags: ["Fullstack","Team"],
+    desc: {
+      nl: "Een webshop voor de games gemaakt in de Propedeuse periode.",
+      en: "A webshop for games created in the Propedeuse period."
+    },
+    longDesc: {
+      nl: "Meegewerkt aan de ontwikkeling van een webshop voor webgames. Verantwoordelijk voor onderdelen van de frontend, database-integratie en functionaliteiten rondom het bekijken en aanschaffen van games.",
+      en: "Contributed to the development of a webshop for web games. Responsible for parts of the frontend, database integration, and functionalities around browsing and purchasing games."
+    },
+    tech: ["html","ts","js","pgsql"],
+    github: "https://github.com/MEvan774/Webshop", gitlab: null, live: "https://webshop-api-4vlr.vercel.app/index.html",
+    glow: "#c89b63", color: "#3a1e08", size: 6,
+    texture: "./textures/arrakis_day.png",
+    position: {x: 18, y:-2, z:-95},
+    screenshots: ["./screenshots/WebshopLanding.jpg", "./screenshots/WebshopBrowse.jpg", "./screenshots/WebshopGame.jpg", "./screenshots/WebshopCheckout.jpg"]
+  },
+  {
+    title: "Rhino Elections",
+    isIntro: false,
+    year: "2025",
+    status: "Voltooid",
+    tags: ["Fullstack","Team","Researcher"],
+    desc: {
+      nl: "Verkiezingswebsite gebouwd voor HBO-ICT Semester 3. Fullstack project met Vue.js frontend en een Java Spring Boot backend.",
+      en: "Election website built for HBO-ICT Semester 3. Fullstack project with a Vue.js frontend and Java Spring Boot backend."
+    },
+    longDesc: {
+      nl: "Binnen een team gewerkt aan een digitaal verkiezingsplatform. Ik ontwikkelde onderdelen van de Vue.js frontend en Spring Boot backend, werkte mee aan het datamodel en onderzocht eisen rondom stemprocessen en gebruiksvriendelijkheid.",
+      en: "In a team setting, we built a digital election platform. I developed parts of the Vue.js frontend and Spring Boot backend, contributed to the data model, and researched requirements around voting processes and user-friendliness."
+    },
+    tech: ["vue","ts","sb","pgsql"],
+    github: null, gitlab: null, live: null,
+    glow: "#c89b63", color: "#3a1e08", size: 6,
+    texture: "./textures/faction_earth.png",
+    position: {x: -18, y: 2, z:-120},
+    screenshots: ["./screenshots/elections-1.png", "./screenshots/elections-2.png", "./screenshots/elections-3.png", "./screenshots/elections-4.png", "./screenshots/elections-5.png"]
+  },
+  {
+    title: "Kidnapped: Castle Breakout",
+    isIntro: false,
+    year: "2025",
+    status: "Voltooid",
+    tags: ["Backend","Team"],
+    desc: {
+      nl: "Een spooky webbased escape-room spel. Backend-gedreven project gemaakt als semester 2 opdracht.",
+      en: "A scary web-based escape room game. Backend-driven project made as a semester 2 assignment."
+    },
+    longDesc: {
+      nl: "Een enge webbased game waarin je moet ontsnappen uit een kasteel.",
+      en: "A scary webbased game based game in which you have to escape from a castle."
+    },
+    tech: ["html","css","ts"],
+    github: "https://github.com/MEvan774/Point-and-click-game", gitlab: null, live: "https://point-and-click-game-api.vercel.app/",
+    glow: "#ff8855", color: "#3a1a08", size: 5.5,
+    texture: "./textures/redplanet_day.png",
+    position: {x: 36, y: 2, z:-145},
+    screenshots: ["./screenshots/Corridor.webp", "./screenshots/CoverScaled.png", "./screenshots/FreezerSaw.webp", "./screenshots/LivingRoomLight.webp"]
+  },
+  {
+    title: "Code Exchange",
+    isIntro: false,
+    year: "2024",
+    status: "Voltooid",
+    tags: ["Fullstack","Duo"],
+    desc: {
+      nl: "Geïnspireerd door StackOverflow — een platform om code-vragen te stellen en beantwoorden. Gebouwd met een duo in semester 1.",
+      en: "Inspired by StackOverflow — a platform to ask and answer code questions. Built with a duo in semester 1."
+    },
+    longDesc: {
+      nl: "Samen met één medestudent ontwikkeld. Ik werkte aan de gebruikersinterface, databasekoppelingen en functionaliteiten voor berichten, beoordelingen en profielbeheer.",
+      en: "Developed together with one fellow student. I worked on the user interface, database connections, and functionalities for messaging, ratings, and profile management."
+    },
+    tech: ["html","css","ts","pgsql"],
+    github: null, gitlab: null, live: null,
+    glow: "#b88fff",
+    color: "#1e1040",
+    size: 5,
+    texture: "./textures/purpleplanet_day.png",
+    position: {x: -36, y:-2, z:-190},
+    screenshots: ["./screenshots/code_exchange-home.png", "./screenshots/code_exchange-login.png", "./screenshots/code_exchange-register.png", "./screenshots/code_exchange-recentpost.png"]
+  }
+];
+
+const TECH_MAP = {
+  figma: {
+    icon: "./assets/figma.svg",
+    name: "Figma",
+    color: "#F24E1E"
+  },
+
+  rn: {
+    icon: "./assets/react.svg",
+    name: "React Native",
+    color: "#61DAFB"
+  },
+
+  react: {
+    icon: "./assets/react.svg",
+    name: "React",
+    color: "#61DAFB"
+  },
+
+  expo: {
+    icon: "./assets/expo.svg",
+    name: "Expo",
+    color: "#FFFFFF"
+  },
+
+  vue: {
+    icon: "./assets/vuedotjs.svg",
+    name: "Vue.js",
+    color: "#42B883"
+  },
+
+  ts: {
+    icon: "./assets/typescript.svg",
+    name: "TypeScript",
+    color: "#3178C6"
+  },
+
+  js: {
+    icon: "./assets/javascript.svg",
+    name: "JavaScript",
+    color: "#F7DF1E"
+  },
+
+  java: {
+    icon: "./assets/java.svg",
+    name: "Java",
+    color: "#ED8B00"
+  },
+
+  sb: {
+    icon: "./assets/springboot.svg",
+    name: "Spring Boot",
+    color: "#6DB33F"
+  },
+
+  html: {
+    icon: "./assets/html5.svg",
+    name: "HTML5",
+    color: "#E34F26"
+  },
+
+  css: {
+    icon: "./assets/css.svg",
+    name: "CSS3",
+    color: "#1572B6"
+  },
+
+  pgsql: {
+    icon: "./assets/postgresql.svg",
+    name: "PostgreSQL",
+    color: "#4169E1"
+  },
+
+  gitlab: {
+    icon: "./assets/gitlab.svg",
+    name: "GitLab",
+    color: "#FC6D26"
+  },
+
+  github: {
+    icon: "./assets/github.svg",
+    name: "GitHub",
+    color: "#FFFFFF"
+  },
+
+  apache: {
+    icon: "./assets/apachemaven.svg",
+    name: "Apache Maven",
+    color: "#C71A36"
+  },
+
+  hibernate: {
+    icon: "./assets/hibernate.svg",
+    name: "Hibernate",
+    color: "#59666C"
+  },
+
+  tailwind: {
+    icon: "./assets/tailwindcss.svg",
+    name: "Tailwind CSS",
+    color: "#06B6D4"
+  }
+};
+
+const TAG_CLS = {
+  "Fullstack":"t-fullstack","UX-Design":"t-ux","Team":"t-team",
+  "Researcher":"t-researcher","Backend":"t-backend","Duo":"t-duo"
+};
+
+const STATUS_CLS = { "Voltooid":"s-voltooid","Actief":"s-actief","Locked":"s-locked" };
+const STATUS_EN  = { "Voltooid":"Completed","Actief":"Active","Locked":"Locked" };
+
+// ════════════════════════════════════════
+// THREE.JS SETUP
+// ════════════════════════════════════════
+const canvas = document.getElementById("scene");
+const scene  = new THREE.Scene();
+const bgTex  = new THREE.TextureLoader().load("./textures/8k_stars.jpg", t=>{ t.colorSpace=THREE.SRGBColorSpace; });
+scene.background = bgTex;
+scene.fog = new THREE.FogExp2("#060414", 0.0014);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 2000);
+camera.position.set(0, 5, 40);
+
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:"high-performance"});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+
+scene.add(new THREE.AmbientLight(0x334488, 0.4));
+const sun = new THREE.DirectionalLight(0xfff2d0, 4.5);
+sun.position.set(28,6,30); scene.add(sun);
+const fill = new THREE.PointLight(0x5577bb,1.2,200);
+fill.position.set(-25,5,18); scene.add(fill);
+
+// Stars
+const sv=[]; for(let i=0;i<18000;i++) sv.push((Math.random()-.5)*4000,(Math.random()-.5)*4000,(Math.random()-.5)*4000);
+const sGeo=new THREE.BufferGeometry(); sGeo.setAttribute('position',new THREE.Float32BufferAttribute(sv,3));
+scene.add(new THREE.Points(sGeo, new THREE.PointsMaterial({color:0xffffff,size:0.4})));
+const dv=[]; for(let i=0;i<3000;i++) dv.push((Math.random()-.5)*1400,(Math.random()-.5)*1400,(Math.random()-.5)*1400);
+const dGeo=new THREE.BufferGeometry(); dGeo.setAttribute('position',new THREE.Float32BufferAttribute(dv,3));
+scene.add(new THREE.Points(dGeo, new THREE.PointsMaterial({color:0x7755ff,size:0.09,transparent:true,opacity:0.13})));
+
+// Curve
+const curve = new THREE.CatmullRomCurve3(roadmap.map(d=>new THREE.Vector3(d.position.x,d.position.y,d.position.z)));
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,600,.02,8,false), new THREE.MeshBasicMaterial({color:0xb49fff,transparent:true,opacity:.005})));
+for(let i=0;i<60;i++){
+  const p=curve.getPoint(i/60);
+  const d=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.018}));
+  d.position.copy(p); scene.add(d);
+}
+
+// Glow helper
+const SUN_DIR = new THREE.Vector3(-18,7,24).normalize();
+function makeGlow(radius,color,intensity=1,power=3){
+  return new THREE.Mesh(new THREE.SphereGeometry(radius,64,64), new THREE.ShaderMaterial({
+    transparent:true,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false,
+    uniforms:{glowColor:{value:new THREE.Color(color)},intensity:{value:intensity},power:{value:power}},
+    vertexShader:`varying vec3 vN; void main(){ vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1); }`,
+    fragmentShader:`uniform vec3 glowColor; uniform float intensity,power; varying vec3 vN;
+    void main(){ float f=pow(1.0-abs(dot(vN,vec3(0,0,1))),power); gl_FragColor=vec4(glowColor,f*intensity); }`
+  }));
+}
+
+// Planets — all use the day/night shader with data.texture
+const planetMeshes = [];
+const texLoader = new THREE.TextureLoader();
+const SPEC_TEX = "./textures/earth_spec.tif";
+
+function loadTex(path) {
+  const t = texLoader.load(path, undefined, undefined, ()=>{});
+  t.wrapS = THREE.ClampToEdgeWrapping;
+  t.wrapT = THREE.ClampToEdgeWrapping;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  t.generateMipmaps = true;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.magFilter = THREE.LinearFilter;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.needsUpdate = true;
+  return t;
+}
+
+const specTex = loadTex(SPEC_TEX);
+
+roadmap.forEach((data, index) => {
+  const group = new THREE.Group();
+  const size  = data.size;
+
+  const dayTex = loadTex(data.texture);
+
+  const earthMat = new THREE.ShaderMaterial({
+    uniforms: {
+      dayMap:    { value: dayTex },
+      specMap:   { value: specTex },
+      sunDir:    { value: SUN_DIR },
+      glowColor: { value: new THREE.Color(data.glow) }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      varying vec3 vNormal;
+      varying vec3 vWorldNormal;
+      void main(){
+        vUv = uv;
+        vNormal = normalize(normalMatrix * normal);
+        vWorldNormal = normalize((modelMatrix * vec4(normal, 0.0)).xyz);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D dayMap;
+      uniform sampler2D specMap;
+      uniform vec3 sunDir;
+      uniform vec3 glowColor;
+      varying vec2 vUv;
+      varying vec3 vNormal;
+      varying vec3 vWorldNormal;
+      void main(){
+        float sunDot    = dot(vWorldNormal, sunDir);
+        float dayFactor = smoothstep(-0.28, 0.18, sunDot);
+        vec3  dayCol    = texture2D(dayMap, vUv).rgb;
+        float specVal   = texture2D(specMap, vUv).r;
+        vec3  halfDir   = normalize(sunDir + vec3(0.0, 0.0, 1.0));
+        float spec      = pow(max(dot(vNormal, halfDir), 0.0), 18.0) * specVal * 0.18;
+        dayCol         += vec3(spec);
+        vec3  color     = mix(dayCol * 0.32, dayCol, dayFactor);
+        float fresnel   = pow(1.0 - max(dot(normalize(vNormal), vec3(0.0,0.0,1.0)), 0.0), 3.2);
+        float rimLight  = smoothstep(-0.25, 0.8, sunDot);
+        color += glowColor * (fresnel * rimLight) * 0.38;
+        gl_FragColor = vec4(color, 1.0);
+      }
+    `
+  });
+
+  const planet = new THREE.Mesh(new THREE.SphereGeometry(size, 256, 256), earthMat);
+  planet.rotation.z = THREE.MathUtils.degToRad(338);
+  planet.rotation.x = -0.04;
+  planet.rotation.y = THREE.MathUtils.degToRad(608 + index * 45);
+  group.add(planet);
+
+  // Atmosphere
+  group.add(new THREE.Mesh(
+    new THREE.SphereGeometry(size * 1.035, 128, 128),
+    new THREE.ShaderMaterial({
+      transparent:true, side:THREE.BackSide, depthWrite:false, blending:THREE.AdditiveBlending,
+      uniforms:{ glowColor:{value:new THREE.Color(data.glow)}, sunDir:{value:SUN_DIR} },
+      vertexShader:`
+        varying vec3 vNormal; varying vec3 vWorldNormal;
+        void main(){
+          vNormal=normalize(normalMatrix*normal);
+          vWorldNormal=normalize((modelMatrix*vec4(normal,0.0)).xyz);
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);
+        }
+      `,
+      fragmentShader:`
+        uniform vec3 glowColor; uniform vec3 sunDir;
+        varying vec3 vNormal; varying vec3 vWorldNormal;
+        void main(){
+          float fresnel=pow(1.0-max(dot(normalize(vNormal),vec3(0,0,1)),0.0),4.5);
+          float lightFade=smoothstep(-0.4,0.9,dot(vWorldNormal,sunDir));
+          gl_FragColor=vec4(glowColor,fresnel*lightFade*1.1);
+        }
+      `
+    })
+  ));
+
+  group.add(makeGlow(size * 1.28, data.glow, 0.48, 2.8));
+  const pl = new THREE.PointLight(new THREE.Color(data.glow), 0.55, size * 8);
+  group.add(pl);
+  group.position.set(data.position.x, data.position.y, data.position.z);
+  scene.add(group);
+  planetMeshes.push({ group, planet, data, index });
+});
+
+// Spaceship
+const ship=new THREE.Group();
+const bodyMat=new THREE.MeshStandardMaterial({color:0xe6eeff,metalness:.92,roughness:.18,emissive:0x3366ff,emissiveIntensity:.45});
+const wingMat=new THREE.MeshStandardMaterial({color:0xd6e4ff,metalness:.88,roughness:.24,emissive:0x1a3d88,emissiveIntensity:.22,side:THREE.DoubleSide});
+const body=new THREE.Mesh(new THREE.CylinderGeometry(.18,.55,4.2,32),bodyMat); body.rotation.x=-Math.PI/2; ship.add(body);
+const nose=new THREE.Mesh(new THREE.ConeGeometry(.18,1.4,32),bodyMat); nose.rotation.x=-Math.PI/2; nose.position.z=-2.8; ship.add(nose);
+const wv=new Float32Array([0,0,.5,-3.5,-.1,1.8,-3.5,-.1,-.2,0,0,.5,-3.5,-.1,-.2,0,0,-.8]);
+const wGeo=new THREE.BufferGeometry(); wGeo.setAttribute('position',new THREE.BufferAttribute(wv,3)); wGeo.computeVertexNormals();
+const wL=new THREE.Mesh(wGeo,wingMat); ship.add(wL); const wR=wL.clone(); wR.scale.x=-1; ship.add(wR);
+const tail=new THREE.Mesh(new THREE.BoxGeometry(.12,1.4,.7),wingMat); tail.position.set(0,.7,-1.4); ship.add(tail);
+const fMat=new THREE.MeshBasicMaterial({color:0x66bbff,transparent:true,opacity:.75,depthWrite:false});
+[-0.9,0.9].forEach(x=>{ const f=new THREE.Mesh(new THREE.ConeGeometry(.18,1.8,24),fMat.clone()); f.rotation.x=Math.PI/2; f.position.set(x,0,-3.1); ship.add(f); const g=makeGlow(1.2,"#66bbff",2.2,2.5); g.position.set(x,0,-3.2); ship.add(g); });
+const eL=new THREE.PointLight(0x66bbff,4,12); eL.position.set(0,0,-2.5); ship.add(eL);
+const sfl=new THREE.PointLight(0x88bbff,1.8,18); sfl.position.set(0,2,4); ship.add(sfl);
+const ck=new THREE.Mesh(new THREE.SphereGeometry(.28,16,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0x88ccff,metalness:.1,roughness:.05,transparent:true,opacity:.6,emissive:0x2244ff,emissiveIntensity:.3}));
+ck.position.set(0,.28,1.2); ck.rotation.x=Math.PI; ship.add(ck);
+const pCount=120; const pGeo=new THREE.BufferGeometry(); const pPos=new Float32Array(pCount*3);
+for(let i=0;i<pCount;i++){pPos[i*3]=(Math.random()-.5)*.4;pPos[i*3+1]=(Math.random()-.5)*.4;pPos[i*3+2]=-2.8-Math.random()*8;}
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+const ep=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0x88ccff,size:.08,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));
+ship.add(ep); scene.add(ship); ship.rotateY(Math.PI);
+
+// ════════════════════════════════════════
+// UI SETUP
+// ════════════════════════════════════════
+const planetList=document.getElementById("planetList");
+roadmap.forEach((p,i)=>{
+  if(p.isIntro) return; // skip intro planet in right nav
+  const item=document.createElement("div"); item.className="planet-item"; item.dataset.index=i;
+  item.innerHTML=`<img class="planet-dot" src="${p.texture}" style="object-fit:cover;" /><div class="planet-info"><h4>${p.title}</h4><p>${p.year}</p></div>`;
+  item.addEventListener("click",()=>jumpToPlanet(i));
+  planetList.appendChild(item);
+});
+const listItems=document.querySelectorAll(".planet-item");
+
+const progressInner=document.getElementById("progressInner");
+const projectPlanets=roadmap.filter(p=>!p.isIntro);
+projectPlanets.forEach((p,i)=>{
+  if(i>0){const l=document.createElement("div");l.className="progress-line";l.id=`pline${i}`;progressInner.appendChild(l);}
+  const pp=document.createElement("div");pp.className="progress-planet";pp.id=`pprog${roadmap.indexOf(p)}`;
+  pp.innerHTML=`<img class="prog-dot" src="${p.texture}" style="object-fit:cover;" /><span>${p.title}</span>`;
+  progressInner.appendChild(pp);
+});
+
+const mobileDots=document.getElementById("mobileDots");
+roadmap.forEach((_,i)=>{
+  const d=document.createElement("div"); d.className="mobile-dot-item"+(i===0?" active":""); d.id=`mdot${i}`; mobileDots.appendChild(d);
+});
+
+// ════════════════════════════════════════
+// PANEL UPDATE
+// ════════════════════════════════════════
+let currentPanelIndex=-1;
+let currentGallery=[]; let lbIdx=0;
+
+function makeBadges(d, container) {
+  const sLbl = currentLang==='en' ? STATUS_EN[d.status]||d.status : d.status;
+  let html = `<span class="badge ${STATUS_CLS[d.status]||'s-locked'}">${sLbl}</span>`;
+  d.tags.forEach(t => html+=`<span class="badge ${TAG_CLS[t]||''}">${t}</span>`);
+  container.innerHTML = html;
+}
+
+function makeTechIcons(d, container, modal = false) {
+  if (modal) {
+    container.innerHTML = d.tech.map(k => {
+      const m = TECH_MAP[k];
+      if (!m) return '';
+
+      return `
+        <div class="modal-tech-chip">
+          <div class="tech-icon" style="color:${m.color}">
+            <img src="${m.icon}" alt="${m.name}">
+          </div>
+          <span>${m.name}</span>
+        </div>
+      `;
+    }).join('');
+  } else {
+    container.innerHTML = d.tech.map(k => {
+      const m = TECH_MAP[k];
+      if (!m) return '';
+
+      return `
+        <div
+          class="tech-icon"
+          title="${m.name}"
+          style="color:${m.color}"
+        >
+          <img src="${m.icon}" alt="${m.name}">
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+function makeLinks(d, container, modal=false) {
+  if(modal) {
+    let html='';
+    if(d.github) html+=`<a class="modal-link github" href="${d.github}" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.37.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>GitHub</a>`;
+    if(d.gitlab) html+=`<a class="modal-link gitlab" href="${d.gitlab}" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 01-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 014.82 2a.43.43 0 01.58 0 .42.42 0 01.11.18l2.44 7.49h8.1l2.44-7.49a.42.42 0 01.11-.18.43.43 0 01.58 0 .42.42 0 01.11.18l2.44 7.51 1.22 3.78a.84.84 0 01-.3.94z"/></svg>GitLab</a>`;
+    if(d.live) html+=`<a class="modal-link live" href="${d.live}" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Live demo</a>`;
+    container.innerHTML = html;
+  } else {
+    let html='';
+    if(d.github) html+=`<a class="link-btn" href="${d.github}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.37.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>GitHub</a>`;
+    if(d.gitlab) html+=`<a class="link-btn" href="${d.gitlab}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 01-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 014.82 2a.43.43 0 01.58 0 .42.42 0 01.11.18l2.44 7.49h8.1l2.44-7.49a.42.42 0 01.11-.18.43.43 0 01.58 0 .42.42 0 01.11.18l2.44 7.51 1.22 3.78a.84.84 0 01-.3.94z"/></svg>GitLab</a>`;
+    if(d.live) html+=`<a class="link-btn live" href="${d.live}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Live</a>`;
+    container.innerHTML = html;
+  }
+}
+
+function updatePanel(index, force=false) {
+  if(index===currentPanelIndex&&!force) return;
+  currentPanelIndex=index;
+  const d=roadmap[index];
+  document.getElementById("planetTitle").innerText=d.title;
+  document.getElementById("planetYear").innerText=d.year;
+  makeBadges(d, document.getElementById("badgeRow"));
+  document.getElementById("planetDescription").innerText=d.desc[currentLang]||d.desc.nl;
+  makeTechIcons(d, document.getElementById("techStack"), false);
+  makeLinks(d, document.getElementById("linksRow"), false);
+
+  const shots=document.getElementById("screenshots");
+  if(d.screenshots&&d.screenshots.length){
+    shots.innerHTML=d.screenshots.map((s,i)=>`<img src="${s}" data-i="${i}" alt="screenshot"/>`).join('');
+    shots.querySelectorAll("img").forEach(img=>img.addEventListener("click",()=>{ currentGallery=d.screenshots; lbIdx=parseInt(img.dataset.i); openLightbox(); }));
+  } else { shots.innerHTML=''; }
+
+  const nonIntroProjects = roadmap.filter(p => !p.isIntro);
+const projIdx = nonIntroProjects.indexOf(d);
+
+document.getElementById("planetCounter").innerText =
+  d.isIntro
+    ? `· / ${nonIntroProjects.length}`
+    : `${projIdx + 1} / ${nonIntroProjects.length}`;
+  roadmap.forEach((_,i)=>{ const md=document.getElementById(`mdot${i}`); if(md)md.classList.toggle('active',i===index); });
+  document.getElementById("btnPrev").disabled=index===0;
+  document.getElementById("btnNext").disabled=index===roadmap.length-1;
+}
+updatePanel(1); // 0 is intro planet, start panel on first project
+
+// ════════════════════════════════════════
+// MODAL
+// ════════════════════════════════════════
+window.openModal = function() {
+  const d=roadmap[currentPanelIndex];
+  const overlay=document.getElementById("modalOverlay");
+
+  document.getElementById("modalTitle").innerText=d.title;
+  document.getElementById("modalYear").innerText=d.year;
+  makeBadges(d, document.getElementById("modalBadges"));
+
+  const longD = d.longDesc?.[currentLang]||d.longDesc?.nl||d.desc[currentLang]||d.desc.nl;
+  document.getElementById("modalDesc").innerText=longD;
+
+  makeTechIcons(d, document.getElementById("modalTech"), true);
+
+  const screensBlock=document.getElementById("modalScreensBlock");
+  const modalScreens=document.getElementById("modalScreens");
+  if(d.screenshots && d.screenshots.length > 0){
+    screensBlock.style.display='block';
+    modalScreens.innerHTML = d.screenshots
+      .map((s,i)=>`<img src="${s}" data-i="${i}" alt="screenshot"/>`)
+      .join('');    
+    modalScreens.querySelectorAll("img").forEach(img=>img.addEventListener("click",()=>{ currentGallery=d.screenshots; lbIdx=parseInt(img.dataset.i); openLightbox(); }));
+  } else { screensBlock.style.display='none'; }
+
+  makeLinks(d, document.getElementById("modalLinks"), true);
+
+  overlay.classList.add("active");
+  document.body.style.overflow='hidden';
+};
+
+window.closeModal = function() {
+  document.getElementById("modalOverlay").classList.remove("active");
+  document.body.style.overflow='';
+};
+
+document.getElementById("modalOverlay").addEventListener("click", e=>{ if(e.target===e.currentTarget) window.closeModal(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ if(document.getElementById("lightboxOverlay").classList.contains("active")) closeLightbox(); else if(document.getElementById("modalOverlay").classList.contains("active")) window.closeModal(); else window.closeContact(); }});
+
+// ════════════════════════════════════════
+// LIGHTBOX
+// ════════════════════════════════════════
+function openLightbox(){ document.getElementById("lbImage").src=currentGallery[lbIdx]; document.getElementById("lightboxOverlay").classList.add("active"); }
+function closeLightbox(){ document.getElementById("lightboxOverlay").classList.remove("active"); }
+document.getElementById("lbClose").onclick=closeLightbox;
+document.getElementById("lightboxOverlay").addEventListener("click",e=>{ if(e.target===e.currentTarget)closeLightbox(); });
+document.getElementById("lbNext").onclick=()=>{ lbIdx=(lbIdx+1)%currentGallery.length; document.getElementById("lbImage").src=currentGallery[lbIdx]; };
+document.getElementById("lbPrev").onclick=()=>{ lbIdx=(lbIdx-1+currentGallery.length)%currentGallery.length; document.getElementById("lbImage").src=currentGallery[lbIdx]; };
+
+// ════════════════════════════════════════
+// CAMERA DRAG (desktop)
+// ════════════════════════════════════════
+let bothButtons=false,lastMX=0,lastMY=0,cameraYaw=0,targetYaw=0,cameraPitch=0,targetPitch=0;
+const PITCH_LIMIT=Math.PI/3;
+canvas.addEventListener("mousedown",e=>{ if(e.buttons===3){bothButtons=true;lastMX=e.clientX;lastMY=e.clientY;} });
+canvas.addEventListener("mousemove",e=>{ if(bothButtons&&e.buttons===3){const dx=e.clientX-lastMX,dy=e.clientY-lastMY;lastMX=e.clientX;lastMY=e.clientY;targetYaw+=dx*.005;targetPitch=Math.max(-PITCH_LIMIT,Math.min(PITCH_LIMIT,targetPitch+dy*.005));} });
+window.addEventListener("mouseup",()=>{bothButtons=false;});
+canvas.addEventListener("contextmenu",e=>e.preventDefault());
+
+// ════════════════════════════════════════
+// MOBILE NAVIGATION
+// ════════════════════════════════════════
+const isMobile=()=>window.innerWidth<=768;
+let mobileIndex=0,mobileScrollProgress=0,mobileTargetProgress=0,mobileTweening=false; // index 0 = intro planet
+
+function jumpToPlanet(idx){
+  const clamped=Math.max(0,Math.min(roadmap.length-1,idx));
+  if(isMobile()){
+    mobileIndex=clamped;
+    mobileTargetProgress=clamped/(roadmap.length-1);
+    mobileTweening=true;
+    if(!roadmap[clamped].isIntro) updatePanel(clamped);
+    document.getElementById("btnPrev").disabled=clamped===0;
+    document.getElementById("btnNext").disabled=clamped===roadmap.length-1;
+    const d=roadmap[clamped];
+    const projIdx=roadmap.filter(p=>!p.isIntro).indexOf(d);
+    document.getElementById("planetCounter").innerText=d.isIntro?"· / "+(roadmap.length-1):`${projIdx+1} / ${roadmap.length-1}`;
+    roadmap.forEach((_,i)=>{ const md=document.getElementById(`mdot${i}`); if(md)md.classList.toggle('active',i===clamped); });
+  } else {
+    const targetScroll=(clamped/(roadmap.length-1))*(document.body.scrollHeight-innerHeight);
+    window.scrollTo({top:targetScroll,behavior:'smooth'});
+  }
+}
+window.mobileNav=dir=>jumpToPlanet(mobileIndex+dir);
+
+let touchStartX=0,touchStartY=0;
+document.addEventListener("touchstart",e=>{ touchStartX=e.touches[0].clientX; touchStartY=e.touches[0].clientY; },{passive:true});
+document.addEventListener("touchend",e=>{
+  if(!isMobile()) return;
+  const dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;
+  if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>44) jumpToPlanet(mobileIndex+(dx<0?1:-1));
+},{passive:true});
+
+// ════════════════════════════════════════
+// ANIMATE
+// ════════════════════════════════════════
+function animate(){
+  requestAnimationFrame(animate);
+  let sp;
+  if(isMobile()){
+    if(mobileTweening){ mobileScrollProgress+=(mobileTargetProgress-mobileScrollProgress)*.07; if(Math.abs(mobileScrollProgress-mobileTargetProgress)<.0005){mobileScrollProgress=mobileTargetProgress;mobileTweening=false;} }
+    sp=mobileScrollProgress;
+  } else {
+    sp=window.scrollY/(document.body.scrollHeight-innerHeight)||0;
+  }
+  sp=Math.max(0,Math.min(1,sp));
+
+  const point=curve.getPoint(sp);
+  const lookAt=curve.getPoint(Math.min(sp+.012,1));
+  ship.position.copy(point); ship.lookAt(lookAt);
+  const tangent=curve.getTangent(sp);
+  ship.rotation.z+=((-tangent.x*1.4)-ship.rotation.z)*.08;
+
+  cameraYaw  +=(targetYaw  -cameraYaw)  *.08;
+  cameraPitch+=(targetPitch-cameraPitch)*.08;
+  const baseOffset=new THREE.Vector3(0,10,44);
+  baseOffset.applyAxisAngle(new THREE.Vector3(0,1,0),cameraYaw);
+  const right=new THREE.Vector3(1,0,0).applyAxisAngle(new THREE.Vector3(0,1,0),cameraYaw);
+  baseOffset.applyAxisAngle(right,-cameraPitch);
+  camera.position.lerp(point.clone().add(baseOffset),.04);
+  const lOff=lookAt.clone().sub(point);
+  lOff.applyAxisAngle(new THREE.Vector3(0,1,0),cameraYaw);
+  lOff.applyAxisAngle(right,-cameraPitch);
+  camera.lookAt(point.clone().add(lOff));
+
+  const t=Date.now()*.001;
+
+  // About panel: visible when near intro planet (index 0), project panel hidden then
+  const aboutPanel=document.getElementById("aboutPanel");
+  const projectPanel=document.querySelector(".planet-panel");
+  const introThreshold = 1 / (roadmap.length - 1) * 0.45;
+  const atIntro = isMobile() ? mobileIndex <= 0 : sp < introThreshold;
+  if(aboutPanel){ aboutPanel.classList.toggle("visible", atIntro); }
+  if(projectPanel){ projectPanel.style.opacity = atIntro ? "0" : "1"; projectPanel.style.pointerEvents = atIntro ? "none" : ""; }
+
+  planetMeshes.forEach(({group,planet,data,index})=>{
+    planet.rotation.y += 0.0008;
+    group.position.y=data.position.y+Math.sin(t+index*1.3)*.18;
+    const pp=sp*(roadmap.length-1);
+    const active=Math.abs(pp-index)<.55;
+    // Right nav items skip intro (index 0), so offset by 1
+    const navItem=document.querySelector(`.planet-item[data-index="${index}"]`);
+    if(navItem) navItem.classList.toggle("active",active);
+    const ppEl=document.getElementById(`pprog${index}`); if(ppEl)ppEl.classList.toggle("active",active);
+    if(index>1){const lEl=document.getElementById(`pline${index-1}`);if(lEl)lEl.classList.toggle("done",sp>=index/(roadmap.length-1)-.05);}
+    if(active&&!isMobile()&&!data.isIntro) updatePanel(index);
+  });
+
+  const pa=ep.geometry.attributes.position.array;
+  for(let i=0;i<pCount;i++){pa[i*3+2]-=.12;if(pa[i*3+2]<-10){pa[i*3]=(Math.random()-.5)*.4;pa[i*3+1]=(Math.random()-.5)*.4;pa[i*3+2]=-2.8;}}
+  ep.geometry.attributes.position.needsUpdate=true;
+  renderer.render(scene,camera);
+}
+animate();
+window.addEventListener("resize",()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
+</script>
+</body>
+</html>
