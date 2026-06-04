@@ -273,6 +273,32 @@
     .contact-link-icon { width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1.05rem; }
     .contact-link-text strong { display:block; font-size:0.86rem; font-weight:600; margin-bottom:2px; }
     .contact-link-text span { font-size:0.73rem; opacity:0.48; }
+
+    /* --COPYRIGHT-- */
+    .copyright{
+      position:fixed;
+      right:20px;
+      bottom:12px;
+
+      z-index:26;
+
+      font-family:'Syne',sans-serif;
+      font-size:0.68rem;
+      letter-spacing:1px;
+
+      color:rgba(255,255,255,.35);
+
+      user-select:none;
+      pointer-events:none;
+    }
+
+    @media(max-width:768px){
+      .copyright{
+        right:12px;
+        bottom:8px;
+        font-size:0.58rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -480,6 +506,9 @@
       </a>
     </div>
   </div>
+</div>
+<div class="copyright">
+  © 2026 Lisa Hakhoff. All rights reserved.
 </div>
 
 <canvas id="scene"></canvas>
