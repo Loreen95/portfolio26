@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Lisa Hakhoff — Portfolio Galaxy</title>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
   <style>
@@ -45,8 +45,56 @@
     .planet-list { position:fixed; right:2vw; top:50%; transform:translateY(-50%); width:16vw; z-index:20; background:rgba(7,10,25,0.72); backdrop-filter:blur(22px); border:1px solid rgba(255,255,255,0.09); border-radius:1.4vw; padding:0.9vw; display:flex; flex-direction:column; gap:0.25vw; }
     .planet-item { display:flex; align-items:center; gap:0.75vw; padding:0.55vw 0.65vw; border-radius:0.9vw; opacity:0.38; transition:all .4s; cursor:pointer; border:1px solid transparent; }
     .planet-item:hover { opacity:0.72; }
-    .planet-item.active { opacity:1; background:rgba(141,114,255,0.12); border-color:rgba(141,114,255,0.22); transform:translateX(-0.3vw); }
-    .planet-dot { width:clamp(26px,2.4vw,36px); height:clamp(26px,2.4vw,36px); border-radius:50%; flex-shrink:0; border:2px solid rgba(255,255,255,0.1); object-fit:cover; display:block; }
+    .planet-item.active {
+      position: relative;
+      opacity: 1;
+      background: linear-gradient(
+              90deg,
+              rgba(141, 114, 255, 0.28),
+              rgba(141, 114, 255, 0.08)
+      );
+      border-color: rgba(141, 114, 255, 0.85);
+      box-shadow:
+              0 0 18px rgba(141, 114, 255, 0.22),
+              inset 0 0 12px rgba(141, 114, 255, 0.08);
+      transform: translateX(-4px);
+    }
+
+    .planet-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 3px;
+      border-radius: 4px;
+      background: #b49aff;
+      box-shadow: 0 0 10px #8d72ff;
+    }
+
+    .planet-item.active .planet-dot {
+      border-color: #b49aff;
+      box-shadow: 0 0 14px rgba(141, 114, 255, 0.75);
+      transform: scale(1.1);
+    }
+
+    .planet-item.active .planet-info h4 {
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(141, 114, 255, 0.45);
+    }
+
+    .planet-item.active .planet-info p {
+      color: #c4b5fd;
+      opacity: 1;
+    }
+
+    .planet-item.active::after {
+      content: "›";
+      margin-left: auto;
+      color: #b49aff;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }    .planet-dot { width:clamp(26px,2.4vw,36px); height:clamp(26px,2.4vw,36px); border-radius:50%; flex-shrink:0; border:2px solid rgba(255,255,255,0.1); object-fit:cover; display:block; }
     .planet-info h4 { font-size:clamp(0.62rem,0.78vw,0.98rem); font-weight:700; font-family:'Syne',sans-serif; }
     .planet-info p  { font-size:clamp(0.52rem,0.62vw,0.8rem); opacity:0.5; }
     @media(max-width:1000px){ .planet-list{display:none;} }
@@ -299,7 +347,13 @@
         font-size:0.58rem;
       }
     }
-  </style>
+  
+.tech-abbr{font-size:9px;text-align:center;overflow-wrap:anywhere}.modal-desc{white-space:pre-line}.planet-list{max-height:70vh;overflow:auto}.progress-inner{max-width:95vw}.progress-line{width:clamp(8px,1.8vw,30px)}
+#classicView{display:none;position:fixed;inset:0;z-index:24;overflow:auto;background:radial-gradient(ellipse at top,#21164d,#080b19 65%);padding:110px 6vw 50px}body.classic #classicView{display:block}body.classic .hud{z-index:40}body.classic .lang-toggle{z-index:41}body.classic .planet-panel,body.classic .about-panel,body.classic .planet-list,body.classic .progress-bar,body.classic .mobile-nav,body.classic .mobile-dots,body.classic .drag-hint,body.classic .scroll-hint,body.classic .swipe-hint{visibility:hidden} .classic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin:20px 0 36px}.classic-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;line-height:1.6}.classic-card h3{font-family:Syne,sans-serif;margin:8px 0}.classic-card p{opacity:.75;font-size:.9rem}.classic-card .details-btn{margin-top:12px}.classic-heading{font-family:Syne,sans-serif;margin-bottom:12px}.classic-card img{width:44px;height:44px;border-radius:50%;object-fit:cover}.classic-card .tech-icon img{width:18px;height:18px;border-radius:0}body.classic .copyright{z-index:25}.hud-btn[hidden]{display:none}.hud-actions{flex-wrap:wrap;max-width:65vw}@media(max-width:768px){#classicView{padding-top:120px}.hud-actions{max-width:90vw}}
+
+.skill-category{margin:0 0 22px}.skill-category h3{font-family:Syne,sans-serif;color:#c4b5fd;font-size:.85rem;letter-spacing:1px;margin-bottom:12px}.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}.skill-card{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid rgba(141,114,255,.22);border-radius:12px;background:rgba(141,114,255,.07);font-size:.85rem;min-height:54px}.skill-card img{width:26px;height:26px;object-fit:contain;flex-shrink:0}.skill-card small{display:block;color:#b4a5e8;font-size:.68rem;margin-top:3px}.skill-card:hover{border-color:var(--purple);background:rgba(141,114,255,.13)}.classic-skills{max-width:1000px}.planet-list{scrollbar-width:thin;scrollbar-color:#65549a transparent}.planet-item{opacity:.6}.planet-item:hover{opacity:.9}.progress-planet.active .prog-dot{border-color:#c4b5fd;box-shadow:0 0 8px #8d72ff,0 0 22px #8d72ff;transform:scale(1.25)}.progress-planet.active span{color:#d4c5ff;font-weight:700}.badge.s-actief{color:#e0d5ff;background:rgba(141,114,255,.28);border-color:#a58aff;box-shadow:0 0 10px rgba(141,114,255,.3)}
+@media(max-width:600px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-card{padding:9px;font-size:.75rem}.skill-card img{width:22px;height:22px}}
+</style>
 </head>
 <body>
 
@@ -326,20 +380,20 @@
   </div>
   <h2>Building things that (usually) work</h2>
   <div class="about-subtitle">Write code &gt; find bugs &gt; fix bugs &gt; repeat &gt; WIN!</div>
-  <p class="about-desc nl">HBO-ICT student met een afgerond MBO-4 Software Development diploma. Ik werk graag aan projecten waar ik kan groeien en experimenteren.</p>
-  <p class="about-desc en" style="display:none">HBO-ICT student with a completed MBO-4 Software Development degree. I enjoy working on things where I can improve and experiment.</p>
+  <p class="about-desc nl">Software Engineering-student met een MBO-4 diploma en praktijkervaring in full-stack development, Applied AI en LLM-security. Momenteel loop ik stage bij AH Tech Labs.</p>
+  <p class="about-desc en" style="display:none">Software Engineering student with an MBO-4 diploma and practical experience in full-stack development, applied AI and LLM security. Currently interning at AH Tech Labs.</p>
   <p class="about-extra nl">Perfectie is niet vereist van tevoren, zolang het eindresultaat maar klopt.</p>
   <p class="about-extra en" style="display:none">Perfection is not required upfront, as long as the end result is correct.</p>
   <div class="about-chips">
     <span class="about-chip">💻 Fullstack</span>
-    <span class="about-chip">🎨 UX Design</span>
-    <span class="about-chip">🔬 Researcher</span>
-    <span class="about-chip">🐱 Cat mom</span>
-    <span class="about-chip">🏋️ Gym</span>
+    <span class="about-chip">Applied AI</span>
+    <span class="about-chip">LLM Security</span>
+    <span class="about-chip">Creative Technology</span>
+    
   </div>
   <div class="scroll-cta">
-    <span class="nl">↓ Scroll om mijn projecten te ontdekken</span>
-    <span class="en" style="display:none">↓ Scroll to explore my projects</span>
+    <span class="nl">↓ Scroll om mijn carrière te ontdekken</span>
+    <span class="en" style="display:none">↓ Scroll to explore my career</span>
   </div>
 </div>
 
@@ -351,13 +405,14 @@
     </div>
     <h1>Lisa Hakhoff</h1>
   </div>
-  <p class="nl">Scroll door mijn projecten.</p>
-  <p class="en" style="display:none">Scroll through my projects.</p>
-  <div class="hud-actions">
+  <p class="nl">Ontdek mijn professionele reis.</p>
+  <p class="en" style="display:none">Explore my professional journey.</p>
+  <div class="hud-actions"><button class="hud-btn" id="viewToggle" onclick="toggleClassic()">Classic view</button><a class="hud-btn" id="cvLink" href="./assets/CV.pdf" download hidden>CV ↓</a>
     <button class="hud-btn" onclick="openAbout()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
       <span class="nl">Over mij</span><span class="en" style="display:none">About</span>
     </button>
+    <button class="hud-btn" onclick="openSkills()">Tech Stack</button>
     <button class="hud-btn" onclick="openContact()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
       <span class="nl">Contact</span><span class="en" style="display:none">Contact</span>
@@ -389,8 +444,8 @@
 <!-- INFO PANEL -->
 <div class="planet-panel">
   <div class="current-stop">
-    <span class="nl">HUIDIG PROJECT</span>
-    <span class="en" style="display:none">CURRENT PROJECT</span>
+    <span class="nl">HUIDIGE BESTEMMING</span>
+    <span class="en" style="display:none">CURRENT DESTINATION</span>
   </div>
   <div class="panel-header">
     <h2 id="planetTitle"></h2>
@@ -398,7 +453,6 @@
   </div>
   <div class="badge-row" id="badgeRow"></div>
   <p class="desc" id="planetDescription"></p>
-  <div class="tech-stack" id="techStack"></div>
   <div class="links-row" id="linksRow"></div>
   <div class="screenshots" id="screenshots"></div>
   <button class="details-btn" id="detailsBtn" onclick="openModal()">
@@ -439,11 +493,7 @@
         <div class="modal-section-label en" style="display:none">Description</div>
         <p class="modal-desc" id="modalDesc"></p>
       </div>
-      <div>
-        <div class="modal-section-label nl">Tech Stack</div>
-        <div class="modal-section-label en" style="display:none">Tech Stack</div>
-        <div class="modal-tech-row" id="modalTech"></div>
-      </div>
+      <div id="modalTech" hidden></div>
       <div id="modalScreensBlock" style="display:none">
         <div class="modal-section-label nl">Screenshots</div>
         <div class="modal-section-label en" style="display:none">Screenshots</div>
@@ -511,7 +561,7 @@
   © 2026 Lisa Hakhoff. All rights reserved.
 </div>
 
-<canvas id="scene"></canvas>
+<section id="classicView" aria-label="Portfolio overview"></section><canvas id="scene"></canvas>
 
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.161/build/three.module.js";
@@ -560,6 +610,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 
 window.openAbout = function(){
+  document.body.classList.remove("classic"); renderClassic();
   jumpToPlanet(0); // intro planet is always index 0
 };
 
@@ -574,6 +625,8 @@ window.setLang = function(lang) {
   document.getElementById('btnNL').classList.toggle('active', lang==='nl');
   document.getElementById('btnEN').classList.toggle('active', lang==='en');
   updatePanel(currentPanelIndex, true);
+  renderClassic();
+  document.documentElement.lang = lang;
   if(document.getElementById('modalOverlay').classList.contains('active')) openModal();
 };
 
@@ -581,7 +634,7 @@ window.setLang = function(lang) {
 // DATA
 // ════════════════════════════════════════
 const roadmap = [
-  {
+{
     title: "Intro",
     isIntro: true,
     year: "",
@@ -590,14 +643,20 @@ const roadmap = [
     desc: { nl: "", en: "" },
     longDesc: { nl: "", en: "" },
     research: null,
-    tech: [],
+
     github: null, gitlab: null, live: null,
     glow: "#5fd4ff", color: "#0e3550", size: 7.5,
     texture: "./textures/pandora_day.png",
     position: {x: -10, y: 0, z: 10},
     screenshots: []
   },
-  {
+{"title": "AH Tech Labs", "isIntro": false, "year": "2026–2027", "status": "Actief", "tags": ["Fullstack", "Team"], "desc": {"nl": "Software Engineering-stage bij Albert Heijn.", "en": "Software engineering internship at Albert Heijn."}, "longDesc": {"nl": "Bijdragen aan softwareontwikkeling en samenwerking binnen een Agile team. Interne broncode en bedrijfsinformatie worden niet gepubliceerd.", "en": "Contributing to software development and collaboration within an Agile team. Internal source code and company information are not published."}, "github": null, "gitlab": null, "live": null, "glow": "#5bff98", "color": "#1e1040", "size": 6, "texture": "./textures/panem_day.png", "position": {"x": 0, "y": -4, "z": -40}, "screenshots": []},
+{"title": "AI & LLM Security", "isIntro": false, "year": "2026", "status": "Voltooid", "tags": ["Researcher", "Backend"], "desc": {"nl": "Praktijkgericht onderzoek naar promptinjecties en LLM-veiligheid.", "en": "Applied research into prompt injection and LLM security."}, "longDesc": {"nl": "Onderzoek naar aanvalsvectoren, mitigaties en de invloed op nauwkeurigheid bij gestructureerde intent-extractie. Een eigen testomgeving ondersteunt herhaalbare evaluaties. Resultaten en interne details worden alleen gedeeld na toestemming.", "en": "Research into attack vectors, mitigations and their impact on accuracy in structured intent extraction. A dedicated test environment supports repeatable evaluations. Results and internal details are shared only with permission."}, "github": null, "gitlab": null, "live": null, "glow": "#b88fff", "color": "#1e1040", "size": 6, "texture": "./textures/purpleplanet_day.png", "position": {"x": 18, "y": -2, "z": -95}, "screenshots": []},
+{"title": "SowiesoDigital", "isIntro": false, "year": "2024", "status": "Voltooid", "tags": ["Fullstack"], "desc": {"nl": "Software Developer-stage: webdevelopment en klantcommunicatie.", "en": "Software developer internship: web development and client communication."}, "longDesc": {"nl": "Onderhoud en uitbreiding van websites. Aanspreekpunt voor klanten en communicatie met het ontwikkelteam.", "en": "Maintained and extended websites. Acted as a client contact and communicated with the development team."}, "github": null, "gitlab": null, "live": null, "glow": "#c89b63", "color": "#1e1040", "size": 6, "texture": "./textures/arrakis_day.png", "position": {"x": -18, "y": 2, "z": -120}, "screenshots": []},
+{"title": "Your Future Academy", "isIntro": false, "year": "2022–2023", "status": "Voltooid", "tags": ["Fullstack", "Team"], "desc": {"nl": "Oriënterende stage als docent en softwareontwikkelaar.", "en": "Exploratory internship in teaching and software development."}, "longDesc": {"nl": "Software ontwikkeld en studenten ondersteund bij hun studie en het leren programmeren.", "en": "Developed software and supported students in their studies and learning to code."}, "github": null, "gitlab": null, "live": null, "glow": "#ff8855", "color": "#1e1040", "size": 6, "texture": "./textures/redplanet_day.png", "position": {"x": 36, "y": 2, "z": -145}, "screenshots": []},
+{"title": "Education", "isIntro": false, "year": "2021–heden", "status": "Actief", "tags": ["Researcher"], "desc": {"nl": "HBO-ICT Software Engineering en MBO-4 Software Developer.", "en": "HBO-ICT Software Engineering and MBO-4 Software Developer."}, "longDesc": {"nl": "Hogeschool van Amsterdam (2024–heden): Software Engineering, propedeuse cum laude, profielstudio Creative Technologist. Nova College (2021–2024): MBO-4 Software Developer. Aanvullend: VWO Informatica en Engels, HAVO Duits, Cambridge CAE en TechGrounds.", "en": "Amsterdam University of Applied Sciences (2024–present): Software Engineering, first-year diploma cum laude, Creative Technologist profile studio. Nova College (2021–2024): MBO-4 Software Developer. Additional studies: VWO Computer Science and English, HAVO German, Cambridge CAE and TechGrounds."}, "github": null, "gitlab": null, "live": null, "glow": "#6ec5ff", "color": "#1e1040", "size": 6, "texture": "./textures/faction_earth.png", "position": {"x": -36, "y": -2, "z": -190}, "screenshots": []},
+{"title": "Technical Expertise", "isIntro": false, "year": "2026", "status": "Actief", "tags": ["Fullstack", "Backend"], "desc": {"nl": "Programmeertalen, frameworks, tooling en AI.", "en": "Languages, frameworks, tooling and AI."}, "longDesc": {"nl":"Een overzicht van mijn technische kennis en ervaring uit opleiding, projecten en werk. De technologieën zijn niet gekoppeld aan specifieke werkgevers.","en":"An overview of my technical knowledge and experience across education, projects and work. Technologies are not attributed to specific employers."}, "github": null, "gitlab": null, "live": null, "glow": "#6ec5ff", "color": "#1e1040", "size": 6, "texture": "./textures/neptune_day.png", "position": {"x": 12, "y": 0, "z": -240}, "screenshots": []},
+{
     title: "Linder",
     isIntro: false,
     year: "2026",
@@ -608,14 +667,14 @@ const roadmap = [
       en: "Matchmaking for students to learn with and from each other..."
     },
     longDesc: {
-      nl: "Verantwoordelijk voor UX-onderzoek, het ontwerpen van de interface in Figma en de ontwikkeling van de mobiele applicatie met React Native en Expo.",
-      en: "Responsible for UX research, designing the interface in Figma and developing the mobile application using React Native and Expo."
+      nl: "Verantwoordelijk voor UX-onderzoek, het ontwerpen van de interface en de ontwikkeling van de mobiele applicatie.",
+      en: "Responsible for UX research, designing the interface and developing the mobile application."
     },
-    tech: ["figma","rn","expo","ts","sb","pgsql"],
+
     github: null, gitlab: null, live: null,
     glow: "#5bff98", color: "#0e3020", size: 7,
     texture: "./textures/panem_day.png",
-    position: {x: 0, y:-4, z:-40},
+    position: {x: 0, y: 0, z: -290},
     screenshots: ["./screenshots/linder.jpg", "./screenshots/linder (1).jpg", "./screenshots/linder (2).jpg", "./screenshots/linder (3).jpg", "./screenshots/linder (4).jpg", "./screenshots/linder (5).jpg", "./screenshots/linder (6).jpg", "./screenshots/linder (7).jpg", "./screenshots/linder (8).jpg", "./screenshots/linder (9).jpg"]
   },
   {
@@ -632,11 +691,11 @@ const roadmap = [
       nl: "Meegewerkt aan de ontwikkeling van een webshop voor webgames. Verantwoordelijk voor onderdelen van de frontend, database-integratie en functionaliteiten rondom het bekijken en aanschaffen van games.",
       en: "Contributed to the development of a webshop for web games. Responsible for parts of the frontend, database integration, and functionalities around browsing and purchasing games."
     },
-    tech: ["html","ts","js","pgsql"],
+
     github: "https://github.com/MEvan774/Webshop", gitlab: null, live: "https://webshop-api-4vlr.vercel.app/index.html",
     glow: "#c89b63", color: "#3a1e08", size: 6,
     texture: "./textures/arrakis_day.png",
-    position: {x: 18, y:-2, z:-95},
+    position: {x: 18, y: 0, z: -340},
     screenshots: ["./screenshots/WebshopLanding.jpg", "./screenshots/WebshopBrowse.jpg", "./screenshots/WebshopGame.jpg", "./screenshots/WebshopCheckout.jpg"]
   },
   {
@@ -646,18 +705,18 @@ const roadmap = [
     status: "Voltooid",
     tags: ["Fullstack","Team","Researcher"],
     desc: {
-      nl: "Verkiezingswebsite gebouwd voor HBO-ICT Semester 3. Fullstack project met Vue.js frontend en een Java Spring Boot backend.",
-      en: "Election website built for HBO-ICT Semester 3. Fullstack project with a Vue.js frontend and Java Spring Boot backend."
+      nl: "Verkiezingswebsite gebouwd voor HBO-ICT Semester 3. Fullstack project.",
+      en: "Election website built for HBO-ICT Semester 3. Fullstack project."
     },
     longDesc: {
-      nl: "Binnen een team gewerkt aan een digitaal verkiezingsplatform. Ik ontwikkelde onderdelen van de Vue.js frontend en Spring Boot backend, werkte mee aan het datamodel en onderzocht eisen rondom stemprocessen en gebruiksvriendelijkheid.",
-      en: "In a team setting, we built a digital election platform. I developed parts of the Vue.js frontend and Spring Boot backend, contributed to the data model, and researched requirements around voting processes and user-friendliness."
+      nl: "Binnen een team gewerkt aan een digitaal verkiezingsplatform. Ik ontwikkelde onderdelen van de frontend en backend, werkte mee aan het datamodel en onderzocht eisen rondom stemprocessen en gebruiksvriendelijkheid.",
+      en: "In a team setting, we built a digital election platform. I developed parts of the frontend and backend, contributed to the data model, and researched requirements around voting processes and user-friendliness."
     },
-    tech: ["vue","ts","sb","pgsql"],
+
     github: null, gitlab: null, live: null,
     glow: "#c89b63", color: "#3a1e08", size: 6,
     texture: "./textures/faction_earth.png",
-    position: {x: -18, y: 2, z:-120},
+    position: {x: -18, y: 0, z: -390},
     screenshots: ["./screenshots/elections-1.png", "./screenshots/elections-2.png", "./screenshots/elections-3.png", "./screenshots/elections-4.png", "./screenshots/elections-5.png"]
   },
   {
@@ -674,11 +733,11 @@ const roadmap = [
       nl: "Een enge webbased game waarin je moet ontsnappen uit een kasteel.",
       en: "A scary webbased game based game in which you have to escape from a castle."
     },
-    tech: ["html","css","ts"],
+
     github: "https://github.com/MEvan774/Point-and-click-game", gitlab: null, live: "https://point-and-click-game-api.vercel.app/",
     glow: "#ff8855", color: "#3a1a08", size: 5.5,
     texture: "./textures/redplanet_day.png",
-    position: {x: 36, y: 2, z:-145},
+    position: {x: 36, y: 0, z: -440},
     screenshots: ["./screenshots/Corridor.webp", "./screenshots/CoverScaled.png", "./screenshots/FreezerSaw.webp", "./screenshots/LivingRoomLight.webp"]
   },
   {
@@ -695,116 +754,154 @@ const roadmap = [
       nl: "Samen met één medestudent ontwikkeld. Ik werkte aan de gebruikersinterface, databasekoppelingen en functionaliteiten voor berichten, beoordelingen en profielbeheer.",
       en: "Developed together with one fellow student. I worked on the user interface, database connections, and functionalities for messaging, ratings, and profile management."
     },
-    tech: ["html","css","ts","pgsql"],
+
     github: null, gitlab: null, live: null,
     glow: "#b88fff",
     color: "#1e1040",
     size: 5,
     texture: "./textures/purpleplanet_day.png",
-    position: {x: -36, y:-2, z:-190},
+    position: {x: -36, y: 0, z: -490},
     screenshots: ["./screenshots/code_exchange-home.png", "./screenshots/code_exchange-login.png", "./screenshots/code_exchange-register.png", "./screenshots/code_exchange-recentpost.png"]
   }
 ];
 
 const TECH_MAP = {
-  figma: {
-    icon: "./assets/figma.svg",
-    name: "Figma",
-    color: "#F24E1E"
+  figma: {name: "Figma", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg", color: "#b4a5e8"},
+  python: {name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg", color: "#b4a5e8"},
+  cpp: {name: "C++", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg", color: "#b4a5e8"},
+  sql: {name: "SQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg", color: "#b4a5e8"},
+  laravel: {name: "Laravel", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg", color: "#b4a5e8"},
+  mysql: {name: "MySQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg", color: "#b4a5e8"},
+  git: {name: "Git", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg", color: "#b4a5e8"},
+  three: {name: "Three.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg", color: "#b4a5e8"},
+  kotlin: {
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg",
+    name: "Kotlin",
+    color: "#7F52FF"
+  },
+
+  ktor: {
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ktor/ktor-original.svg",
+    name: "Ktor",
+    color: "#A855F7"
+  },
+
+  podman: {
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/podman/podman-original.svg",
+    name: "Podman",
+    color: "#892CA0"
+  },
+
+  php: {
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg",
+    name: "PHP",
+    color: "#777BB4"
+  },
+
+  wordpress: {
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-original.svg",
+    name: "WordPress",
+    color: "#21759B"
+  },
+
+  csharp: {
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg",
+    name: "C#",
+    color: "#9B4F96"
   },
 
   rn: {
-    icon: "./assets/react.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNjFEQUZCIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+UmVhY3Q8L3RpdGxlPjxwYXRoIGQ9Ik0xNC4yMyAxMi4wMDRhMi4yMzYgMi4yMzYgMCAwIDEtMi4yMzUgMi4yMzYgMi4yMzYgMi4yMzYgMCAwIDEtMi4yMzYtMi4yMzYgMi4yMzYgMi4yMzYgMCAwIDEgMi4yMzUtMi4yMzYgMi4yMzYgMi4yMzYgMCAwIDEgMi4yMzYgMi4yMzZ6bTIuNjQ4LTEwLjY5Yy0xLjM0NiAwLTMuMTA3Ljk2LTQuODg4IDIuNjIyLTEuNzgtMS42NTMtMy41NDItMi42MDItNC44ODctMi42MDItLjQxIDAtLjc4My4wOTMtMS4xMDYuMjc4LTEuMzc1Ljc5My0xLjY4MyAzLjI2NC0uOTczIDYuMzY1QzEuOTggOC45MTcgMCAxMC40MiAwIDEyLjAwNGMwIDEuNTkgMS45OSAzLjA5NyA1LjA0MyA0LjAzLS43MDQgMy4xMTMtLjM5IDUuNTg4Ljk4OCA2LjM4LjMyLjE4Ny42OS4yNzUgMS4xMDIuMjc1IDEuMzQ1IDAgMy4xMDctLjk2IDQuODg4LTIuNjI0IDEuNzggMS42NTQgMy41NDIgMi42MDMgNC44ODcgMi42MDMuNDEgMCAuNzgzLS4wOSAxLjEwNi0uMjc1IDEuMzc0LS43OTIgMS42ODMtMy4yNjMuOTczLTYuMzY1QzIyLjAyIDE1LjA5NiAyNCAxMy41OSAyNCAxMi4wMDRjMC0xLjU5LTEuOTktMy4wOTctNS4wNDMtNC4wMzIuNzA0LTMuMTEuMzktNS41ODctLjk4OC02LjM4LS4zMTgtLjE4NC0uNjg4LS4yNzctMS4wOTItLjI3OHptLS4wMDUgMS4wOXYuMDA2Yy4yMjUgMCAuNDA2LjA0NC41NTguMTI3LjY2Ni4zODIuOTU1IDEuODM1LjczIDMuNzA0LS4wNTQuNDYtLjE0Mi45NDUtLjI1IDEuNDQtLjk2LS4yMzYtMi4wMDYtLjQxNy0zLjEwNy0uNTM0LS42Ni0uOTA1LTEuMzQ1LTEuNzI3LTIuMDM1LTIuNDQ3IDEuNTkyLTEuNDggMy4wODctMi4yOTIgNC4xMDUtMi4yOTV6bS05Ljc3LjAyYzEuMDEyIDAgMi41MTQuODA4IDQuMTEgMi4yOC0uNjg2LjcyLTEuMzcgMS41MzctMi4wMiAyLjQ0Mi0xLjEwNy4xMTctMi4xNTQuMjk4LTMuMTEzLjUzOC0uMTEyLS40OS0uMTk1LS45NjQtLjI1NC0xLjQyLS4yMy0xLjg2OC4wNTQtMy4zMi43MTQtMy43MDcuMTktLjA5LjQtLjEyNy41NjMtLjEzMnptNC44ODIgMy4wNWMuNDU1LjQ2OC45MS45OTIgMS4zNiAxLjU2NC0uNDQtLjAyLS44OS0uMDM0LTEuMzQ1LS4wMzQtLjQ2IDAtLjkxNS4wMS0xLjM2LjAzNC40NC0uNTcyLjg5NS0xLjA5NiAxLjM0NS0xLjU2NXpNMTIgOC4xYy43NCAwIDEuNDc3LjAzNCAyLjIwMi4wOTMuNDA2LjU4Mi44MDIgMS4yMDMgMS4xODMgMS44Ni4zNzIuNjQuNzEgMS4yOSAxLjAxOCAxLjk0Ni0uMzA4LjY1NS0uNjQ2IDEuMzEtMS4wMTMgMS45NS0uMzguNjYtLjc3MyAxLjI4OC0xLjE4IDEuODctLjcyOC4wNjMtMS40NjYuMDk4LTIuMjEuMDk4LS43NCAwLTEuNDc3LS4wMzUtMi4yMDItLjA5My0uNDA2LS41ODItLjgwMi0xLjIwNC0xLjE4My0xLjg2LS4zNzItLjY0LS43MS0xLjI5LTEuMDE4LTEuOTQ2LjMwMy0uNjU3LjY0Ni0xLjMxMyAxLjAxMy0xLjk1NC4zOC0uNjYuNzczLTEuMjg2IDEuMTgtMS44NjguNzI4LS4wNjQgMS40NjYtLjA5OCAyLjIxLS4wOTh6bS0zLjYzNS4yNTRjLS4yNC4zNzctLjQ4Ljc2My0uNzA0IDEuMTYtLjIyNS4zOS0uNDM1Ljc4Mi0uNjM1IDEuMTc0LS4yNjUtLjY1Ni0uNDktMS4zMS0uNjc2LTEuOTQ3LjY0LS4xNSAxLjMxNS0uMjgzIDIuMDE1LS4zODZ6bTcuMjYgMGMuNjk1LjEwMyAxLjM2NS4yMyAyLjAwNi4zODctLjE4LjYzMi0uNDA1IDEuMjgyLS42NiAxLjkzMy0uMi0uMzktLjQxLS43ODMtLjY0LTEuMTc0LS4yMjUtLjM5Mi0uNDY1LS43NzQtLjcwNS0xLjE0NnptMy4wNjMuNjc1Yy40ODQuMTUuOTQ0LjMxNyAxLjM3NS40OTggMS43MzIuNzQgMi44NTIgMS43MDggMi44NTIgMi40NzYtLjAwNS43NjgtMS4xMjUgMS43NC0yLjg1NyAyLjQ3NS0uNDIuMTgtLjg4LjM0Mi0xLjM1NS40OTMtLjI4LS45NTgtLjY0Ni0xLjk1Ni0xLjEtMi45OC40NS0xLjAxNy44MS0yLjAxIDEuMDg1LTIuOTY0em0tMTMuMzk1LjAwNGMuMjc4Ljk2LjY0NSAxLjk1NyAxLjEgMi45OC0uNDUgMS4wMTctLjgxMiAyLjAxLTEuMDg2IDIuOTY0LS40ODQtLjE1LS45NDQtLjMxOC0xLjM3LS41LTEuNzMyLS43MzctMi44NTItMS43MDYtMi44NTItMi40NzQgMC0uNzY4IDEuMTItMS43NDIgMi44NTItMi40NzYuNDItLjE4Ljg4LS4zNDIgMS4zNTYtLjQ5NHptMTEuNjc4IDQuMjhjLjI2NS42NTcuNDkgMS4zMTIuNjc2IDEuOTQ4LS42NC4xNTctMS4zMTYuMjktMi4wMTYuMzkuMjQtLjM3NS40OC0uNzYyLjcwNS0xLjE1OC4yMjUtLjM5LjQzNS0uNzg4LjYzNi0xLjE4em0tOS45NDUuMDJjLjIuMzkyLjQxLjc4My42NCAxLjE3NS4yMy4zOS40NjUuNzcyLjcwNSAxLjE0My0uNjk1LS4xMDItMS4zNjUtLjIzLTIuMDA2LS4zODYuMTgtLjYzLjQwNi0xLjI4Mi42Ni0xLjkzM3pNMTcuOTIgMTYuMzJjLjExMi40OTMuMi45NjguMjU0IDEuNDIzLjIzIDEuODY4LS4wNTQgMy4zMi0uNzE0IDMuNzA4LS4xNDcuMDktLjMzOC4xMjgtLjU2My4xMjgtMS4wMTIgMC0yLjUxNC0uODA3LTQuMTEtMi4yOC42ODYtLjcyIDEuMzctMS41MzYgMi4wMi0yLjQ0IDEuMTA3LS4xMTggMi4xNTQtLjMgMy4xMTMtLjU0em0tMTEuODMuMDFjLjk2LjIzNCAyLjAwNi40MTUgMy4xMDcuNTMyLjY2LjkwNSAxLjM0NSAxLjcyNyAyLjAzNSAyLjQ0Ni0xLjU5NSAxLjQ4My0zLjA5MiAyLjI5NS00LjExIDIuMjk1LS4yMi0uMDA1LS40MDYtLjA1LS41NTMtLjEzMi0uNjY2LS4zOC0uOTU1LTEuODM0LS43My0zLjcwMy4wNTQtLjQ2LjE0Mi0uOTQ0LjI1LTEuNDM4em00LjU2LjY0Yy40NC4wMi44OS4wMzQgMS4zNDUuMDM0LjQ2IDAgLjkxNS0uMDEgMS4zNi0uMDM0LS40NC41NzItLjg5NSAxLjA5NS0xLjM0NSAxLjU2NS0uNDU1LS40Ny0uOTEtLjk5My0xLjM2LTEuNTY1eiIvPjwvc3ZnPg==",
     name: "React Native",
     color: "#61DAFB"
   },
 
   react: {
-    icon: "./assets/react.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNjFEQUZCIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+UmVhY3Q8L3RpdGxlPjxwYXRoIGQ9Ik0xNC4yMyAxMi4wMDRhMi4yMzYgMi4yMzYgMCAwIDEtMi4yMzUgMi4yMzYgMi4yMzYgMi4yMzYgMCAwIDEtMi4yMzYtMi4yMzYgMi4yMzYgMi4yMzYgMCAwIDEgMi4yMzUtMi4yMzYgMi4yMzYgMi4yMzYgMCAwIDEgMi4yMzYgMi4yMzZ6bTIuNjQ4LTEwLjY5Yy0xLjM0NiAwLTMuMTA3Ljk2LTQuODg4IDIuNjIyLTEuNzgtMS42NTMtMy41NDItMi42MDItNC44ODctMi42MDItLjQxIDAtLjc4My4wOTMtMS4xMDYuMjc4LTEuMzc1Ljc5My0xLjY4MyAzLjI2NC0uOTczIDYuMzY1QzEuOTggOC45MTcgMCAxMC40MiAwIDEyLjAwNGMwIDEuNTkgMS45OSAzLjA5NyA1LjA0MyA0LjAzLS43MDQgMy4xMTMtLjM5IDUuNTg4Ljk4OCA2LjM4LjMyLjE4Ny42OS4yNzUgMS4xMDIuMjc1IDEuMzQ1IDAgMy4xMDctLjk2IDQuODg4LTIuNjI0IDEuNzggMS42NTQgMy41NDIgMi42MDMgNC44ODcgMi42MDMuNDEgMCAuNzgzLS4wOSAxLjEwNi0uMjc1IDEuMzc0LS43OTIgMS42ODMtMy4yNjMuOTczLTYuMzY1QzIyLjAyIDE1LjA5NiAyNCAxMy41OSAyNCAxMi4wMDRjMC0xLjU5LTEuOTktMy4wOTctNS4wNDMtNC4wMzIuNzA0LTMuMTEuMzktNS41ODctLjk4OC02LjM4LS4zMTgtLjE4NC0uNjg4LS4yNzctMS4wOTItLjI3OHptLS4wMDUgMS4wOXYuMDA2Yy4yMjUgMCAuNDA2LjA0NC41NTguMTI3LjY2Ni4zODIuOTU1IDEuODM1LjczIDMuNzA0LS4wNTQuNDYtLjE0Mi45NDUtLjI1IDEuNDQtLjk2LS4yMzYtMi4wMDYtLjQxNy0zLjEwNy0uNTM0LS42Ni0uOTA1LTEuMzQ1LTEuNzI3LTIuMDM1LTIuNDQ3IDEuNTkyLTEuNDggMy4wODctMi4yOTIgNC4xMDUtMi4yOTV6bS05Ljc3LjAyYzEuMDEyIDAgMi41MTQuODA4IDQuMTEgMi4yOC0uNjg2LjcyLTEuMzcgMS41MzctMi4wMiAyLjQ0Mi0xLjEwNy4xMTctMi4xNTQuMjk4LTMuMTEzLjUzOC0uMTEyLS40OS0uMTk1LS45NjQtLjI1NC0xLjQyLS4yMy0xLjg2OC4wNTQtMy4zMi43MTQtMy43MDcuMTktLjA5LjQtLjEyNy41NjMtLjEzMnptNC44ODIgMy4wNWMuNDU1LjQ2OC45MS45OTIgMS4zNiAxLjU2NC0uNDQtLjAyLS44OS0uMDM0LTEuMzQ1LS4wMzQtLjQ2IDAtLjkxNS4wMS0xLjM2LjAzNC40NC0uNTcyLjg5NS0xLjA5NiAxLjM0NS0xLjU2NXpNMTIgOC4xYy43NCAwIDEuNDc3LjAzNCAyLjIwMi4wOTMuNDA2LjU4Mi44MDIgMS4yMDMgMS4xODMgMS44Ni4zNzIuNjQuNzEgMS4yOSAxLjAxOCAxLjk0Ni0uMzA4LjY1NS0uNjQ2IDEuMzEtMS4wMTMgMS45NS0uMzguNjYtLjc3MyAxLjI4OC0xLjE4IDEuODctLjcyOC4wNjMtMS40NjYuMDk4LTIuMjEuMDk4LS43NCAwLTEuNDc3LS4wMzUtMi4yMDItLjA5My0uNDA2LS41ODItLjgwMi0xLjIwNC0xLjE4My0xLjg2LS4zNzItLjY0LS43MS0xLjI5LTEuMDE4LTEuOTQ2LjMwMy0uNjU3LjY0Ni0xLjMxMyAxLjAxMy0xLjk1NC4zOC0uNjYuNzczLTEuMjg2IDEuMTgtMS44NjguNzI4LS4wNjQgMS40NjYtLjA5OCAyLjIxLS4wOTh6bS0zLjYzNS4yNTRjLS4yNC4zNzctLjQ4Ljc2My0uNzA0IDEuMTYtLjIyNS4zOS0uNDM1Ljc4Mi0uNjM1IDEuMTc0LS4yNjUtLjY1Ni0uNDktMS4zMS0uNjc2LTEuOTQ3LjY0LS4xNSAxLjMxNS0uMjgzIDIuMDE1LS4zODZ6bTcuMjYgMGMuNjk1LjEwMyAxLjM2NS4yMyAyLjAwNi4zODctLjE4LjYzMi0uNDA1IDEuMjgyLS42NiAxLjkzMy0uMi0uMzktLjQxLS43ODMtLjY0LTEuMTc0LS4yMjUtLjM5Mi0uNDY1LS43NzQtLjcwNS0xLjE0NnptMy4wNjMuNjc1Yy40ODQuMTUuOTQ0LjMxNyAxLjM3NS40OTggMS43MzIuNzQgMi44NTIgMS43MDggMi44NTIgMi40NzYtLjAwNS43NjgtMS4xMjUgMS43NC0yLjg1NyAyLjQ3NS0uNDIuMTgtLjg4LjM0Mi0xLjM1NS40OTMtLjI4LS45NTgtLjY0Ni0xLjk1Ni0xLjEtMi45OC40NS0xLjAxNy44MS0yLjAxIDEuMDg1LTIuOTY0em0tMTMuMzk1LjAwNGMuMjc4Ljk2LjY0NSAxLjk1NyAxLjEgMi45OC0uNDUgMS4wMTctLjgxMiAyLjAxLTEuMDg2IDIuOTY0LS40ODQtLjE1LS45NDQtLjMxOC0xLjM3LS41LTEuNzMyLS43MzctMi44NTItMS43MDYtMi44NTItMi40NzQgMC0uNzY4IDEuMTItMS43NDIgMi44NTItMi40NzYuNDItLjE4Ljg4LS4zNDIgMS4zNTYtLjQ5NHptMTEuNjc4IDQuMjhjLjI2NS42NTcuNDkgMS4zMTIuNjc2IDEuOTQ4LS42NC4xNTctMS4zMTYuMjktMi4wMTYuMzkuMjQtLjM3NS40OC0uNzYyLjcwNS0xLjE1OC4yMjUtLjM5LjQzNS0uNzg4LjYzNi0xLjE4em0tOS45NDUuMDJjLjIuMzkyLjQxLjc4My42NCAxLjE3NS4yMy4zOS40NjUuNzcyLjcwNSAxLjE0My0uNjk1LS4xMDItMS4zNjUtLjIzLTIuMDA2LS4zODYuMTgtLjYzLjQwNi0xLjI4Mi42Ni0xLjkzM3pNMTcuOTIgMTYuMzJjLjExMi40OTMuMi45NjguMjU0IDEuNDIzLjIzIDEuODY4LS4wNTQgMy4zMi0uNzE0IDMuNzA4LS4xNDcuMDktLjMzOC4xMjgtLjU2My4xMjgtMS4wMTIgMC0yLjUxNC0uODA3LTQuMTEtMi4yOC42ODYtLjcyIDEuMzctMS41MzYgMi4wMi0yLjQ0IDEuMTA3LS4xMTggMi4xNTQtLjMgMy4xMTMtLjU0em0tMTEuODMuMDFjLjk2LjIzNCAyLjAwNi40MTUgMy4xMDcuNTMyLjY2LjkwNSAxLjM0NSAxLjcyNyAyLjAzNSAyLjQ0Ni0xLjU5NSAxLjQ4My0zLjA5MiAyLjI5NS00LjExIDIuMjk1LS4yMi0uMDA1LS40MDYtLjA1LS41NTMtLjEzMi0uNjY2LS4zOC0uOTU1LTEuODM0LS43My0zLjcwMy4wNTQtLjQ2LjE0Mi0uOTQ0LjI1LTEuNDM4em00LjU2LjY0Yy40NC4wMi44OS4wMzQgMS4zNDUuMDM0LjQ2IDAgLjkxNS0uMDEgMS4zNi0uMDM0LS40NC41NzItLjg5NSAxLjA5NS0xLjM0NSAxLjU2NS0uNDU1LS40Ny0uOTEtLjk5My0xLjM2LTEuNTY1eiIvPjwvc3ZnPg==",
     name: "React",
     color: "#61DAFB"
   },
 
   expo: {
-    icon: "./assets/expo.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkZGRkZGIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+RXhwbzwvdGl0bGU+PHBhdGggZD0iTTAgMjAuMDg0Yy4wNDMuNTMuMjMgMS4wNjMuNzE4IDEuNzc4LjU4Ljg0OSAxLjU3NiAxLjMxNSAyLjMwMy41NjcuNDktLjUwNSA1Ljc5NC05Ljc3NiA4LjM1LTEzLjI5YS43NjEuNzYxIDAgMDExLjI0OCAwYzIuNTU2IDMuNTE0IDcuODYgMTIuNzg1IDguMzUgMTMuMjkuNzI3Ljc0OCAxLjcyMy4yODIgMi4zMDMtLjU2Ny41Ny0uODM1LjcyOC0xLjQyLjcyOC0yLjA0NiAwLS40MjYtOC4yNi0xNS43OTgtOS4wOTItMTcuMDc4LS44LTEuMjMtMS4wNDQtMS40OTgtMi4zOTctMS41NDJoLTEuMDMyYy0xLjM1My4wNDQtMS41OTcuMzExLTIuMzk4IDEuNTQyQzguMjY3IDMuOTkxLjMzIDE4Ljc1OCAwIDE5Ljc3WiIvPjwvc3ZnPg==",
     name: "Expo",
     color: "#FFFFFF"
   },
 
   vue: {
-    icon: "./assets/vuedotjs.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNDJCODgzIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+VnVlLmpzPC90aXRsZT48cGF0aCBkPSJNMjQsMS42MUgxNC4wNkwxMiw1LjE2LDkuOTQsMS42MUgwTDEyLDIyLjM5Wk0xMiwxNC4wOCw1LjE2LDIuMjNIOS41OUwxMiw2LjQxbDIuNDEtNC4xOGg0LjQzWiIvPjwvc3ZnPg==",
     name: "Vue.js",
     color: "#42B883"
   },
 
   ts: {
-    icon: "./assets/typescript.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMzE3OEM2IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+VHlwZVNjcmlwdDwvdGl0bGU+PHBhdGggZD0iTTEuMTI1IDBDLjUwMiAwIDAgLjUwMiAwIDEuMTI1djIxLjc1QzAgMjMuNDk4LjUwMiAyNCAxLjEyNSAyNGgyMS43NWMuNjIzIDAgMS4xMjUtLjUwMiAxLjEyNS0xLjEyNVYxLjEyNUMyNCAuNTAyIDIzLjQ5OCAwIDIyLjg3NSAwem0xNy4zNjMgOS43NWMuNjEyIDAgMS4xNTQuMDM3IDEuNjI3LjExMWE2LjM4IDYuMzggMCAwIDEgMS4zMDYuMzR2Mi40NThhMy45NSAzLjk1IDAgMCAwLS42NDMtLjM2MSA1LjA5MyA1LjA5MyAwIDAgMC0uNzE3LS4yNiA1LjQ1MyA1LjQ1MyAwIDAgMC0xLjQyNi0uMmMtLjMgMC0uNTczLjAyOC0uODE5LjA4NmEyLjEgMi4xIDAgMCAwLS42MjMuMjQyYy0uMTcuMTA0LS4zLjIyOS0uMzkzLjM3NGEuODg4Ljg4OCAwIDAgMC0uMTQuNDljMCAuMTk2LjA1My4zNzMuMTU2LjUyOS4xMDQuMTU2LjI1Mi4zMDQuNDQzLjQ0NHMuNDIzLjI3Ni42OTYuNDFjLjI3My4xMzUuNTgyLjI3NC45MjYuNDE2LjQ3LjE5Ny44OTIuNDA3IDEuMjY2LjYyOC4zNzQuMjIyLjY5NS40NzMuOTYzLjc1My4yNjguMjc5LjQ3Mi41OTguNjE0Ljk1Ny4xNDIuMzU5LjIxNC43NzYuMjE0IDEuMjUzIDAgLjY1Ny0uMTI1IDEuMjEtLjM3MyAxLjY1NmEzLjAzMyAzLjAzMyAwIDAgMS0xLjAxMiAxLjA4NSA0LjM4IDQuMzggMCAwIDEtMS40ODcuNTk2Yy0uNTY2LjEyLTEuMTYzLjE4LTEuNzkuMThhOS45MTYgOS45MTYgMCAwIDEtMS44NC0uMTY0IDUuNTQ0IDUuNTQ0IDAgMCAxLTEuNTEyLS40OTN2LTIuNjNhNS4wMzMgNS4wMzMgMCAwIDAgMy4yMzcgMS4yYy4zMzMgMCAuNjI0LS4wMy44NzItLjA5LjI0OS0uMDYuNDU2LS4xNDQuNjIzLS4yNS4xNjYtLjEwOC4yOS0uMjM0LjM3My0uMzhhMS4wMjMgMS4wMjMgMCAwIDAtLjA3NC0xLjA4OSAyLjEyIDIuMTIgMCAwIDAtLjUzNy0uNSA1LjU5NyA1LjU5NyAwIDAgMC0uODA3LS40NDQgMjcuNzIgMjcuNzIgMCAwIDAtMS4wMDctLjQzNmMtLjkxOC0uMzgzLTEuNjAyLS44NTItMi4wNTMtMS40MDUtLjQ1LS41NTMtLjY3Ni0xLjIyMi0uNjc2LTIuMDA1IDAtLjYxNC4xMjMtMS4xNDEuMzY5LTEuNTgyLjI0Ni0uNDQxLjU4LS44MDQgMS4wMDQtMS4wODlhNC40OTQgNC40OTQgMCAwIDEgMS40Ny0uNjI5IDcuNTM2IDcuNTM2IDAgMCAxIDEuNzctLjIwMXptLTE1LjExMy4xODhoOS41NjN2Mi4xNjZIOS41MDZ2OS42NDZINi43ODl2LTkuNjQ2SDMuMzc1eiIvPjwvc3ZnPg==",
     name: "TypeScript",
     color: "#3178C6"
   },
 
   js: {
-    icon: "./assets/javascript.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRjdERjFFIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+SmF2YVNjcmlwdDwvdGl0bGU+PHBhdGggZD0iTTAgMGgyNHYyNEgwVjB6bTIyLjAzNCAxOC4yNzZjLS4xNzUtMS4wOTUtLjg4OC0yLjAxNS0zLjAwMy0yLjg3My0uNzM2LS4zNDUtMS41NTQtLjU4NS0xLjc5Ny0xLjE0LS4wOTEtLjMzLS4xMDUtLjUxLS4wNDYtLjcwNS4xNS0uNjQ2LjkxNS0uODQgMS41MTUtLjY2LjM5LjEyLjc1LjQyLjk3Ni45IDEuMDM0LS42NzYgMS4wMzQtLjY3NiAxLjc1NS0xLjEyNS0uMjctLjQyLS40MDQtLjYwMS0uNTg2LS43OC0uNjMtLjcwNS0xLjQ2OS0xLjA2NS0yLjgzNC0xLjAzNGwtLjcwNS4wODljLS42NzYuMTY1LTEuMzIuNTI1LTEuNzEgMS4wMDUtMS4xNCAxLjI5MS0uODExIDMuNTQxLjU2OSA0LjQ3MSAxLjM2NSAxLjAyIDMuMzYxIDEuMjQ0IDMuNjE2IDIuMjA1LjI0IDEuMTctLjg3IDEuNTQ1LTEuOTY2IDEuNDEtLjgxMS0uMTgtMS4yNi0uNTg2LTEuNzU1LTEuMzM2bC0xLjgzIDEuMDUxYy4yMS40OC40NS42ODkuODEgMS4xMDkgMS43NCAxLjc1NiA2LjA5IDEuNjY2IDYuODcxLTEuMDA0LjAyOS0uMDkuMjQtLjcwNS4wNzQtMS42NWwuMDQ2LjA2N3ptLTguOTgzLTcuMjQ1aC0yLjI0OGMwIDEuOTM4LS4wMDkgMy44NjQtLjAwOSA1LjgwNSAwIDEuMjMyLjA2MyAyLjM2My0uMTM4IDIuNzExLS4zMy42ODktMS4xOC42MDEtMS41NjYuNDgtLjM5Ni0uMTk2LS41OTctLjQ2Ni0uODMtLjg1NS0uMDYzLS4xMDUtLjExLS4xOTYtLjEyNy0uMTk2bC0xLjgyNSAxLjEyNWMuMzA1LjYzLjc1IDEuMTcyIDEuMzI0IDEuNTE3Ljg1NS41MSAyLjAwNC42NzUgMy4yMDcuNDA1Ljc4My0uMjI2IDEuNDU4LS42OTEgMS44MTEtMS40MTEuNTEtLjkzLjQwMi0yLjA3LjM5Ny0zLjM0Ni4wMTItMi4wNTQgMC00LjEwOSAwLTYuMTc5bC4wMDQtLjA1NnoiLz48L3N2Zz4=",
     name: "JavaScript",
     color: "#F7DF1E"
   },
 
   java: {
-    icon: "./assets/java.svg",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
     name: "Java",
     color: "#ED8B00"
   },
 
   sb: {
-    icon: "./assets/springboot.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNkRCMzNGIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+U3ByaW5nIEJvb3Q8L3RpdGxlPjxwYXRoIGQ9Im0yMy42OTMgMTAuNzA1OC00LjczLTguMTg0NGMtLjQwOTQtLjcxMDYtMS40MTY2LTEuMjk0Mi0yLjI0MDItMS4yOTQySDcuMjcyNWMtLjgxOSAwLTEuODMwOC41ODM2LTIuMjQwMiAxLjI5NDJMLjMwNyAxMC43MDU4Yy0uNDA5NS43MTA2LS40MDk1IDEuODczIDAgMi41ODM3bDQuNzI1MiA4LjE4OWMuNDA5NC43MTA3IDEuNDE2NiAxLjI5NDMgMi4yNDAyIDEuMjk0M2g5LjQ1NWMuODE5IDAgMS44MjYtLjU4MzYgMi4yNDAyLTEuMjk0Mmw0LjcyNTItOC4xODljLjQwOTUtLjcxMDcuNDA5NS0xLjg3MzIgMC0yLjU4Mzh6TTEwLjk3NjMgNS43NTQ3YzAtLjUzNjUuNDM3Ny0uOTc0Mi45NzQyLS45NzQycy45NzQyLjQzNzcuOTc0Mi45NzQydjUuODIxN2MwIC41MzY2LS40Mzc3Ljk3NDItLjk3NDIuOTc0MnMtLjk3NDItLjQzNzYtLjk3NDItLjk3NDJ6bS45NzQyIDEyLjQyOTRjLTMuNjQyNyAwLTYuNjA3Ny0yLjk2NS02LjYwNzctNi42MDc3LjAwNDctMi4wODk2Ljk5My00LjA1MjEgMi42Njg1LTUuMzA0YS44NjU3Ljg2NTcgMCAwIDEgMS4yMTQyLjE3ODguODY1Ny44NjU3IDAgMCAxLS4xNzg4IDEuMjE0M2MtMi4xNjAyIDEuNjA0OC0yLjYxMiA0LjY1OTItMS4wMDcyIDYuODE5NCAxLjYwNDkgMi4xNjAzIDQuNjU5MyAyLjYxMiA2LjgxOTUgMS4wMDcyIDEuMjM3OC0uOTE3NyAxLjk2NzMtMi4zNzIgMS45NjczLTMuOTE1N2E0Ljg5NzIgNC44OTcyIDAgMCAwLTEuOTg2MS0zLjkyNWMtLjM4Ni0uMjgyNC0uNDY2LS44Mjg0LS4xODM2LTEuMjE0My4yODI0LS4zODYuODI4My0uNDY2IDEuMjE0My0uMTgzNSAxLjY4OTUgMS4yNDcxIDIuNjgyNiAzLjIyMzggMi42ODczIDUuMzIyOCAwIDMuNjQ3NC0yLjk2NSA2LjYwNzctNi42MDc3IDYuNjA3N3oiLz48L3N2Zz4=",
     name: "Spring Boot",
     color: "#6DB33F"
   },
 
   html: {
-    icon: "./assets/html5.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRTM0RjI2IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+SFRNTDU8L3RpdGxlPjxwYXRoIGQ9Ik0xLjUgMGgyMWwtMS45MSAyMS41NjNMMTEuOTc3IDI0bC04LjU2NC0yLjQzOEwxLjUgMHptNy4wMzEgOS43NWwtLjIzMi0yLjcxOCAxMC4wNTkuMDAzLjIzLTIuNjIyTDUuNDEyIDQuNDFsLjY5OCA4LjAxaDkuMTI2bC0uMzI2IDMuNDI2LTIuOTEuODA0LTIuOTU1LS44MS0uMTg4LTIuMTFINi4yNDhsLjMzIDQuMTcxTDEyIDE5LjM1MWw1LjM3OS0xLjQ0My43NDQtOC4xNTdIOC41MzF6Ii8+PC9zdmc+",
     name: "HTML5",
     color: "#E34F26"
   },
 
   css: {
-    icon: "./assets/css.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTU3MkI2IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q1NTPC90aXRsZT48cGF0aCBkPSJNMCAwdjIwLjE2QTMuODQgMy44NCAwIDAgMCAzLjg0IDI0aDE2LjMyQTMuODQgMy44NCAwIDAgMCAyNCAyMC4xNlYzLjg0QTMuODQgMy44NCAwIDAgMCAyMC4xNiAwWm0xNC4yNTYgMTMuMDhjMS41NiAwIDIuMjggMS4wOCAyLjMwNCAyLjY0aC0xLjYwOGMuMDI0LS4yODgtLjA0OC0uNi0uMTQ0LS44NC0uMDk2LS4xOTItLjI4OC0uMjY0LS41NTItLjI2NC0uNDU2IDAtLjY5Ni4yNjQtLjY5Ni44NC0uMDI0LjU3Ni4yODguODg4Ljc2OCAxLjA4LjcyLjI4OCAxLjYwOC43NDQgMS45MiAxLjI5NnEuNDMyLjY0OC40MzIgMS42NTZjMCAxLjYwOC0uOTEyIDIuNTkyLTIuNDk2IDIuNTkyLTEuNjU2IDAtMi40LTEuMDMyLTIuNDI0LTIuNjg4aDEuNjhjMCAuNzkyLjI2NCAxLjE3Ni43OTIgMS4xNzYuMjY0IDAgLjQ1Ni0uMDcyLjU1Mi0uMjQuMTkyLS4zMTIuMjQtMS4xNzYtLjA0OC0xLjUxMi0uMzEyLS40MDgtLjkxMi0uNi0xLjMyLS44MTZxLS44MjgtLjM5Ni0xLjIyNC0uOTM2Yy0uMjQtLjM2LS4zNi0uODg4LS4zNi0xLjUzNiAwLTEuNDQuOTM2LTIuNDcyIDIuNDI0LTIuNDQ4bTUuNCAwYzEuNTg0IDAgMi4zMDQgMS4wOCAyLjMyOCAyLjY0aC0xLjYwOGMwLS4yODgtLjA0OC0uNi0uMTY4LS44NC0uMDk2LS4xOTItLjI2NC0uMjY0LS41MjgtLjI2NC0uNDggMC0uNzIuMjY0LS43Mi44NHMuMjg4Ljg4OC43OTIgMS4wOGMuNjk2LjI4OCAxLjYwOC43NDQgMS45MiAxLjI5Ni4yNjQuNDMyLjQwOC45ODQuNDA4IDEuNjU2LjAyNCAxLjYwOC0uODg4IDIuNTkyLTIuNDcyIDIuNTkyLTEuNjggMC0yLjQyNC0xLjA1Ni0yLjQ0OC0yLjY4OGgxLjY4YzAgLjc0NC4yNjQgMS4xNzYuNzkyIDEuMTc2LjI2NCAwIC40NTYtLjA3Mi41NTItLjI0LjIxNi0uMzEyLjI2NC0xLjE3Ni0uMDQ4LTEuNTEyLS4yODgtLjQwOC0uODg4LS42LTEuMzItLjgxNi0uNTUyLS4yNjQtLjk2LS41NzYtMS4yLS45MzZzLS4zNi0uODg4LS4zNi0xLjUzNmMtLjAyNC0xLjQ0LjkxMi0yLjQ3MiAyLjQtMi40NDhtLTExLjAzMS4wMThjLjcxMS0uMDA2IDEuNDE5LjE5OCAxLjgzOS42My40MzIuNDMyLjY3MiAxLjEyOC42NDggMS45OTJIOS4zMzZjLjAyNC0uNDU2LS4wOTYtLjc5Mi0uNDMyLS45Ni0uMzEyLS4xNDQtLjc2OC0uMDQ4LS44ODguMjQtLjEyLjI2NC0uMTkyLjU3Ni0uMTY4Ljg2NHYzLjUwNGMwIC43NDQuMjY0IDEuMTI4Ljc2OCAxLjEyOGEuNjUuNjUgMCAwIDAgLjU1Mi0uMjY0Yy4xNjgtLjI0LjE5Mi0uNTUyLjE2OC0uODRoMS43NzZjLjA5NiAxLjYzMi0uOTg0IDIuNzEyLTIuNTY4IDIuNjg4LTEuNTM2IDAtMi40OTYtLjg2NC0yLjQ3Mi0yLjQ3MnYtNC4wMzJjMC0uODE2LjI0LTEuNDQuNjk2LTEuODQ4LjQzMi0uNDA4IDEuMTQ2LS42MjQgMS44NTctLjYzIi8+PC9zdmc+",
     name: "CSS3",
     color: "#1572B6"
   },
 
   pgsql: {
-    icon: "./assets/postgresql.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNDE2OUUxIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+UG9zdGdyZVNRTDwvdGl0bGU+PHBhdGggZD0iTTIzLjU1OTQgMTQuNzIyOGEuNTI2OS41MjY5IDAgMCAwLS4wNTYzLS4xMTkxYy0uMTM5LS4yNjMyLS40NzY4LS4zNDE4LTEuMDA3NC0uMjMyMS0xLjY1MzMuMzQxMS0yLjI5MzUuMTMxMi0yLjUyNTYtLjAxOTEgMS4zNDItMi4wNDgyIDIuNDQ1LTQuNTIyIDMuMDQxMS02LjgyOTcuMjcxNC0xLjA1MDcuNzk4Mi0zLjUyMzcuMTIyMi00LjczMTZhMS41NjQxIDEuNTY0MSAwIDAgMC0uMTUwOS0uMjM1QzIxLjY5MzEuOTA4NiAxOS44MDA3LjAyNDggMTcuNTA5OS4wMDA1Yy0xLjQ5NDctLjAxNTgtMi43NzA1LjM0NjEtMy4xMTYxLjQ3OTRhOS40NDkgOS40NDkgMCAwIDAtLjUxNTktLjA4MTYgOC4wNDQgOC4wNDQgMCAwIDAtMS4zMTE0LS4xMjc4Yy0xLjE4MjItLjAxODQtMi4yMDM4LjI2NDItMy4wNDk4Ljg0MDYtLjg1NzMtLjMyMTEtNC43ODg4LTEuNjQ1LTcuMjIxOS4wNzg4Qy45MzU5IDIuMTUyNi4zMDg2IDMuODczMy40MzAyIDYuMzA0M2MuMDQwOS44MTguNTA2OSAzLjMzNCAxLjI0MjMgNS43NDM2LjQ1OTggMS41MDY1LjkzODcgMi43MDE5IDEuNDMzNCAzLjU4Mi41NTMuOTk0MiAxLjEyNTkgMS41OTMzIDEuNzE0MyAxLjc4OTUuNDQ3NC4xNDkxIDEuMTMyNy4xNDQxIDEuODU4MS0uNzI3OS44MDEyLS45NjM1IDEuNTkwMy0xLjgyNTggMS45NDQ2LTIuMjA2OS40MzUxLjIzNTUuOTA2NC4zNjI1IDEuMzkuMzc3MmEuMDU2OS4wNTY5IDAgMCAwIC4wMDA0LjAwNDEgMTEuMDMxMiAxMS4wMzEyIDAgMCAwLS4yNDcyLjMwNTRjLS4zMzg5LjQzMDItLjQwOTQuNTE5Ny0xLjUwMDIuNzQ0My0uMzEwMi4wNjQtMS4xMzQ0LjIzMzktMS4xNDY0LjgxMTUtLjAwMjUuMTIyNC4wMzI5LjIzMDkuMDkxOS4zMjY4LjIyNjkuNDIzMS45MjE2LjYwOTcgMS4wMTUuNjMzMSAxLjMzNDUuMzMzNSAyLjUwNDQuMDkyIDMuMzcxNC0uNjc4Ny0uMDE3IDIuMjMxLjA3NzUgNC40MTc0LjM0NTQgNS4wODc0LjIyMTIuNTUyOS43NjE4IDEuOTA0NSAyLjQ2OTIgMS45MDQzLjI1MDUgMCAuNTI2My0uMDI5MS44Mjk2LS4wOTQxIDEuNzgxOS0uMzgyMSAyLjU1NTctMS4xNjk2IDIuODU1LTIuOTA1OS4xNTAzLS44NzA3LjQwMTYtMi44NzUzLjUzODgtNC4xMDEyLjAxNjktLjA3MDMuMDM1Ny0uMTIwNy4wNTctLjEzNjIuMDAwNy0uMDAwNS4wNjk3LS4wNDcxLjQyNzIuMDMwN2EuMzY3My4zNjczIDAgMCAwIC4wNDQzLjAwNjhsLjI1MzkuMDIyMy4wMTQ5LjAwMWMuODQ2OC4wMzg0IDEuOTExNC0uMTQyNiAyLjUzMTItLjQzMDguNjQzOC0uMjk4OCAxLjgwNTctMS4wMzIzIDEuNTk1MS0xLjY2OTh6TTIuMzcxIDExLjg3NjVjLS43NDM1LTIuNDM1OC0xLjE3NzktNC44ODUxLTEuMjEyMy01LjU3MTktLjEwODYtMi4xNzE0LjQxNzEtMy42ODI5IDEuNTYyMy00LjQ5MjcgMS44MzY3LTEuMjk4NiA0LjgzOTgtLjU0MDggNi4xMDgtLjEzLS4wMDMyLjAwMzItLjAwNjYuMDA2MS0uMDA5OC4wMDk0LTIuMDIzOCAyLjA0NC0xLjk3NTggNS41MzYtMS45NzA4IDUuNzQ5NS0uMDAwMi4wODIzLjAwNjYuMTk4OS4wMTYyLjM1OTMuMDM0OC41ODczLjA5OTYgMS42ODA0LS4wNzM1IDIuOTE4NC0uMTYwOSAxLjE1MDQuMTkzNyAyLjI3NjQuOTcyOCAzLjA4OTIuMDgwNi4wODQxLjE2NDguMTYzMS4yNTE4LjIzNzQtLjM0NjguMzcxNC0xLjEwMDQgMS4xOTI2LTEuOTAyNSAyLjE1NzYtLjU2NzcuNjgyNS0uOTU5Ny41NTE3LTEuMDg4Ni41MDg3LS4zOTE5LS4xMzA3LS44MTMtLjU4NzEtMS4yMzgxLTEuMzIyMy0uNDc5Ni0uODM5LS45NjM1LTIuMDMxNy0xLjQxNTUtMy41MTI2em02LjAwNzIgNS4wODcxYy0uMTcxMS0uMDQyOC0uMzI3MS0uMTEzMi0uNDMyMi0uMTc3Mi4wODg5LS4wMzk0LjIzNzQtLjA5MDIuNDgzMy0uMTQwOSAxLjI4MzMtLjI2NDEgMS40ODE1LS40NTA2IDEuOTE0My0xLjAwMDIuMDk5Mi0uMTI2LjIxMTYtLjI2ODcuMzY3My0uNDQyNmEuMzU0OS4zNTQ5IDAgMCAwIC4wNzM3LS4xMjk4Yy4xNzA4LS4xNTEzLjI3MjQtLjEwOTkuNDM2OS0uMDQxNy4xNTYuMDY0Ni4zMDc4LjI2LjM2OTUuNDc1Mi4wMjkxLjEwMTYuMDYxOS4yOTQ1LS4wNDUyLjQ0NDQtLjkwNDMgMS4yNjU4LTIuMjIxNiAxLjI0OTQtMy4xNjc2IDEuMDEyOHptMi4wOTQtMy45ODgtLjA1MjUuMTQxYy0uMTMzLjM1NjYtLjI1NjcuNjg4MS0uMzMzNCAxLjAwMy0uNjY3NC0uMDAyMS0xLjMxNjgtLjI4NzItMS44MTA1LS44MDI0LS42Mjc5LS42NTUxLS45MTMxLTEuNTY2NC0uNzgyNS0yLjUwMDQuMTgyOC0xLjMwNzkuMTE1My0yLjQ0NjguMDc5LTMuMDU4Ni0uMDA1LS4wODU3LS4wMDk1LS4xNjA3LS4wMTIyLS4yMTk5LjI5NTctLjI2MjEgMS42NjU5LS45OTYyIDIuNjQyOS0uNzcyNC40NDU5LjEwMjIuNzE3Ni40MDU3LjgzMDUuOTI4LjU4NDYgMi43MDM4LjA3NzQgMy44MzA3LS4zMzAyIDQuNzM2My0uMDg0LjE4NjYtLjE2MzMuMzYyOS0uMjMxMS41NDU0em03LjM2MzcgNC41NzI1Yy0uMDE2OS4xNzY4LS4wMzU4LjM3Ni0uMDYxOC41OTU5bC0uMTQ2LjQzODNhLjM1NDcuMzU0NyAwIDAgMC0uMDE4Mi4xMDc3Yy0uMDA1OS40NzQ3LS4wNTQuNjQ4OS0uMTE1Ljg2OTMtLjA2MzQuMjI5Mi0uMTM1My40ODkxLS4xNzk0IDEuMDU3NS0uMTEgMS40MTQzLS44NzgyIDIuMjI2Ny0yLjQxNzIgMi41NTY1LTEuNTE1NS4zMjUxLTEuNzg0My0uNDk2OC0yLjAyMTItMS4yMjE3YTYuNTgyNCA2LjU4MjQgMCAwIDAtLjA3NjktLjIyNjZjLS4yMTU0LS41ODU4LS4xOTExLTEuNDExOS0uMTU3NC0yLjU1NTEuMDE2NS0uNTYxMi0uMDI0OS0xLjkwMTMtLjMzMDItMi42NDYyLjAwNDQtLjI5MzIuMDEwNi0uNTkwOS4wMTktLjg5MThhLjM1MjkuMzUyOSAwIDAgMC0uMDE1My0uMTEyNiAxLjQ5MjcgMS40OTI3IDAgMCAwLS4wNDM5LS4yMDhjLS4xMjI2LS40MjgzLS40MjEzLS43ODY2LS43Nzk3LS45MzUxLS4xNDI0LS4wNTktLjQwMzgtLjE2NzItLjcxNzgtLjA4NjkuMDY3LS4yNzYuMTgzMS0uNTg3NS4zMDktLjkyNDlsLjA1MjktLjE0MmMuMDU5NS0uMTYuMTM0LS4zMjU3LjIxMy0uNTAxMi40MjY1LS45NDc2IDEuMDEwNi0yLjI0NTMuMzc2Ni01LjE3NzItLjIzNzQtMS4wOTgxLTEuMDMwNC0xLjYzNDMtMi4yMzI0LTEuNTA5OC0uNzIwNy4wNzQ2LTEuMzc5OS4zNjU0LTEuNzA4OC41MzIxYTUuNjcxNiA1LjY3MTYgMCAwIDAtLjE5NTguMTA0MWMuMDkxOC0xLjEwNjQuNDM4Ni0zLjE3NDEgMS43MzU3LTQuNDgyM2E0LjAzMDYgNC4wMzA2IDAgMCAxIC4zMDMzLS4yNzYuMzUzMi4zNTMyIDAgMCAwIC4xNDQ3LS4wNjQ0Yy43NTI0LS41NzA2IDEuNjk0NS0uODUwNiAyLjgwMi0uODMyNS40MDkxLjAwNjcuODAxNy4wMzM5IDEuMTc0Mi4wODEgMS45MzkuMzU0NCAzLjI0MzkgMS40NDY4IDQuMDM1OSAyLjM4MjcuODE0My45NjIzIDEuMjU1MiAxLjkzMTUgMS40MzEyIDIuNDU0My0xLjMyMzItLjEzNDYtMi4yMjM0LjEyNjgtMi42Nzk3Ljc3OS0uOTkyNiAxLjQxODkuNTQzIDQuMTcyOSAxLjI4MTEgNS40OTY0LjEzNTMuMjQyNi4yNTIyLjQ1MjIuMjg4OS41NDEzLjI0MDMuNTgyNS41NTE1Ljk3MTMuNzc4NyAxLjI1NTIuMDY5Ni4wODcuMTM3Mi4xNzE0LjE4ODUuMjQ1LS40MDA4LjExNTUtMS4xMjA4LjM4MjUtMS4wNTUyIDEuNzE3LS4wMTIzLjE1NjMtLjA0MjMuNDQ2OS0uMDgzNC44MTQ4LS4wNDYxLjIwNzctLjA3MDIuNDYwMy0uMDk5NC43NjYyem0uODkwNS0xLjYyMTFjLS4wNDA1LS44MzE2LjI2OTEtLjkxODUuNTk2Ny0xLjAxMDVhMi44NTY2IDIuODU2NiAwIDAgMCAuMTM1LS4wNDA2IDEuMjAyIDEuMjAyIDAgMCAwIC4xMzQyLjEwM2MuNTcwMy4zNzY1IDEuNTgyMy40MjEzIDMuMDA2OC4xMzQ0LS4yMDE2LjE3NjktLjUxODkuMzk5NC0uOTUzMy42MDExLS40MDk4LjE5MDMtMS4wOTU3LjMzMy0xLjc0NzMuMzYzNi0uNzE5Ny4wMzM2LTEuMDg1OS0uMDgwNy0xLjE3MjEtLjE1MXptLjU2OTUtOS4yNzEyYy0uMDA1OS4zNTA4LS4wNTQyLjY2OTItLjEwNTQgMS4wMDE3LS4wNTUuMzU3Ni0uMTEyLjcyNzQtLjEyNjQgMS4xNzYyLS4wMTQyLjQzNjguMDQwNC44OTA5LjA5MzIgMS4zMzAxLjEwNjYuODg3LjIxNiAxLjgwMDMtLjIwNzUgMi43MDE0YTMuNTI3MiAzLjUyNzIgMCAwIDEtLjE4NzYtLjM4NTZjLS4wNTI3LS4xMjc2LS4xNjY5LS4zMzI2LS4zMjUxLS42MTYyLS42MTU2LTEuMTA0MS0yLjA1NzQtMy42ODk2LTEuMzE5My00Ljc0NDYuMzc5NS0uNTQyNyAxLjM0MDgtLjU2NjEgMi4xNzgxLS40NjN6bS4yMjg0IDcuMDEzN2ExMi4zNzYyIDEyLjM3NjIgMCAwIDAtLjA4NTMtLjEwNzRsLS4wMzU1LS4wNDQ0Yy43MjYyLTEuMTk5NS41ODQyLTIuMzg2Mi40NTc4LTMuNDM4NS0uMDUxOS0uNDMxOC0uMTAwOS0uODM5Ni0uMDg4NS0xLjIyMjYuMDEyOS0uNDA2MS4wNjY2LS43NTQzLjExODUtMS4wOTExLjA2MzktLjQxNS4xMjg4LS44NDQzLjExMDktMS4zNTA1LjAxMzQtLjA1MzEuMDE4OC0uMTE1OC4wMTE4LS4xOTAyLS4wNDU3LS40ODU1LS41OTk5LTEuOTM4LTEuNzI5NC0zLjI1My0uNjA3Ni0uNzA3My0xLjQ4OTYtMS40OTcyLTIuNjg4OS0yLjAzOTUuNTI1MS0uMTA2NiAxLjIzMjgtLjIwMzUgMi4wMjQ0LS4xODU5IDIuMDUxNS4wNDU2IDMuNjc0Ni44MTM1IDQuODI0MiAyLjI4MjRhLjkwOC45MDggMCAwIDEgLjA2NjcuMTAwMmMuNzIzMSAxLjM1NTYtLjI3NjIgNi4yNzUxLTIuOTg2NyAxMC41NDA1em0tOC44MTY2LTYuMTE2MmMtLjAyNS4xNzk0LS4zMDg5LjQyMjUtLjYyMTEuNDIyNWEuNTgyMS41ODIxIDAgMCAxLS4wODA5LS4wMDU2Yy0uMTg3My0uMDI2LS4zNzY1LS4xNDQtLjUwNTktLjMxNTYtLjA0NTgtLjA2MDUtLjEyMDMtLjE3OC0uMTA1NS0uMjg0NC4wMDU1LS4wNDAxLjAyNjEtLjA5ODUuMDkyNS0uMTQ4OC4xMTgyLS4wODk0LjM1MTgtLjEyMjYuNjA5Ni0uMDg2Ny4zMTYzLjA0NDEuNjQyNi4xOTM4LjYxMTMuNDE4NnptNy45MzA1LS40MTE0Yy4wMTExLjA3OTItLjA0OS4yMDEtLjE1MzEuMzEwMi0uMDY4My4wNzE3LS4yMTIuMTk2MS0uNDA3OS4yMjMyYS41NDU2LjU0NTYgMCAwIDEtLjA3NS4wMDUyYy0uMjkzNSAwLS41NDE0LS4yMzQ0LS41NjA3LS4zNzE3LS4wMjQtLjE3NjUuMjY0MS0uMzEwNi41NjExLS4zNTIuMjk3LS4wNDE0LjYxMTEuMDA4OC42MzU2LjE4NTF6Ii8+PC9zdmc+",
     name: "PostgreSQL",
     color: "#4169E1"
   },
 
   gitlab: {
-    icon: "./assets/gitlab.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkM2RDI2IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R2l0TGFiPC90aXRsZT48cGF0aCBkPSJtMjMuNjAwNCA5LjU5MjctLjAzMzctLjA4NjJMMjAuMy45ODE0YS44NTEuODUxIDAgMCAwLS4zMzYyLS40MDUuODc0OC44NzQ4IDAgMCAwLS45OTk3LjA1MzkuODc0OC44NzQ4IDAgMCAwLS4yOS40Mzk5bC0yLjIwNTUgNi43NDhINy41Mzc1bC0yLjIwNTctNi43NDhhLjg1NzMuODU3MyAwIDAgMC0uMjktLjQ0MTIuODc0OC44NzQ4IDAgMCAwLS45OTk3LS4wNTM3Ljg1ODUuODU4NSAwIDAgMC0uMzM2Mi40MDQ5TC40MzMyIDkuNTAxNWwtLjAzMjUuMDg2MmE2LjA2NTcgNi4wNjU3IDAgMCAwIDIuMDExOSA3LjAxMDVsLjAxMTMuMDA4Ny4wMy4wMjEzIDQuOTc2IDMuNzI2NCAyLjQ2MiAxLjg2MzMgMS40OTk1IDEuMTMyMWExLjAwODUgMS4wMDg1IDAgMCAwIDEuMjE5NyAwbDEuNDk5NS0xLjEzMjEgMi40NjE5LTEuODYzMyA1LjAwNi0zLjc0ODkuMDEyNS0uMDFhNi4wNjgyIDYuMDY4MiAwIDAgMCAyLjAwOTQtNy4wMDN6Ii8+PC9zdmc+",
     name: "GitLab",
     color: "#FC6D26"
   },
 
   github: {
-    icon: "./assets/github.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkZGRkZGIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R2l0SHViPC90aXRsZT48cGF0aCBkPSJNMTIgLjI5N2MtNi42MyAwLTEyIDUuMzczLTEyIDEyIDAgNS4zMDMgMy40MzggOS44IDguMjA1IDExLjM4NS42LjExMy44Mi0uMjU4LjgyLS41NzcgMC0uMjg1LS4wMS0xLjA0LS4wMTUtMi4wNC0zLjMzOC43MjQtNC4wNDItMS42MS00LjA0Mi0xLjYxQzQuNDIyIDE4LjA3IDMuNjMzIDE3LjcgMy42MzMgMTcuN2MtMS4wODctLjc0NC4wODQtLjcyOS4wODQtLjcyOSAxLjIwNS4wODQgMS44MzggMS4yMzYgMS44MzggMS4yMzYgMS4wNyAxLjgzNSAyLjgwOSAxLjMwNSAzLjQ5NS45OTguMTA4LS43NzYuNDE3LTEuMzA1Ljc2LTEuNjA1LTIuNjY1LS4zLTUuNDY2LTEuMzMyLTUuNDY2LTUuOTMgMC0xLjMxLjQ2NS0yLjM4IDEuMjM1LTMuMjItLjEzNS0uMzAzLS41NC0xLjUyMy4xMDUtMy4xNzYgMCAwIDEuMDA1LS4zMjIgMy4zIDEuMjMuOTYtLjI2NyAxLjk4LS4zOTkgMy0uNDA1IDEuMDIuMDA2IDIuMDQuMTM4IDMgLjQwNSAyLjI4LTEuNTUyIDMuMjg1LTEuMjMgMy4yODUtMS4yMy42NDUgMS42NTMuMjQgMi44NzMuMTIgMy4xNzYuNzY1Ljg0IDEuMjMgMS45MSAxLjIzIDMuMjIgMCA0LjYxLTIuODA1IDUuNjI1LTUuNDc1IDUuOTIuNDIuMzYuODEgMS4wOTYuODEgMi4yMiAwIDEuNjA2LS4wMTUgMi44OTYtLjAxNSAzLjI4NiAwIC4zMTUuMjEuNjkuODI1LjU3QzIwLjU2NSAyMi4wOTIgMjQgMTcuNTkyIDI0IDEyLjI5N2MwLTYuNjI3LTUuMzczLTEyLTEyLTEyIi8+PC9zdmc+",
     name: "GitHub",
     color: "#FFFFFF"
   },
 
   apache: {
-    icon: "./assets/apachemaven.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjQzcxQTM2IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QXBhY2hlIE1hdmVuPC90aXRsZT48cGF0aCBkPSJNNC4yMzcuMDAxYy0uMzEyLS4wMTMtLjY2NS4wNzItLjgyOC40NTctLjE1OC4zNzQtLjI4MyAxLjE4OC0uMzQgMi4yNzZsMS4yMjMuNTkxYy0uMDItLjczNy4wMDctMS40My4wNzYtMi4wNjYtLjAyNi4yOTktLjA1Ni45Ni4wMDYgMi4wMzkuMDE5LjM0Mi4wNDkuNzI1LjA4OCAxLjE1LjAwMi4wMjQuMDAyLjA0Ny4wMDcuMDY5YTQ1LjQ4NSA0NS40ODUgMCAwIDAgLjMwOSAyLjQxMmMuMDU3LjM2OC4xMjYuNzUyLjE5NSAxLjE2bC0uMDEuMDFjLjAxNC4wMS4wMTUuMDE4LjAxNC4wMjNsLjAzLjE2Yy4wMy4xNjIuMDYuMzI4LjA5My40OTRsLjEwOC41NTMuMDU2LjI4OWE2MS43MiA2MS43MiAwIDAgMCAuNDU3IDIuMDY4Yy4wOS4zODIuMTg2Ljc4LjI4NyAxLjE4Ni4wOTguMzg2LjE5OS43ODMuMzA5IDEuMTkzLjA5Ni4zNjIuMTk5LjczNS4zMDMgMS4xMTcuMDAzLjAxOC4wMTIuMDM2LjAxNS4wNTVhMTQ1LjgyNiAxNDUuODI2IDAgMCAwIC4zNCAxLjE4NWwuMDQ5LjE3NGMuMDc4LjI2MS4xNTguNTMzLjI0Mi44MDVhNC4yIDQuMiAwIDAgMS0uMjkzLS4xMzVsLS4xOS0uNjU0Yy0uMDItLjA3Ny0uMDQyLS4xNDgtLjA2Mi0uMjI1bC0uMDAyLS4wMDQtLjAwNC0uMDAyYy0uMDg3LS4zLS4xNy0uNjA3LS4yNTctLjkxNi0uMDIzLS4wODctLjA0NC0uMTczLS4wNjktLjI2M2wtLjMxNC0xLjE3OGMtLjEtLjM4MS0uMTk0LS43NjUtLjI5LTEuMTU0LS4wOTQtLjM5LS4xODUtLjc4LS4yNzctMS4xNzItLjA5My0uNDAxLS4xODEtLjgtLjI2NS0xLjIwMy0uMDg1LS4zOTYtLjE2MS0uNzk4LS4yNC0xLjE5M2E1MC4zMTUgNTAuMzE1IDAgMCAxLS4yMTEtMS4xN2MtLjAwNC0uMDEzLS4wMDYtLjAzLS4wMS0uMDQxbC4wMDQtLjAwMmMtLjA1Ny0uMzg2LS4xMTYtLjc3LS4xNzQtMS4xNWE2MC45MDUgNjAuOTA1IDAgMCAxLS4xNTQtMS4yMDQgMjcuNDQ3IDI3LjQ0NyAwIDAgMS0uMTcyLTIuNDFsLTEuMjItLjU5Yy0uMDA0LjA3NC0uMDEuMTUtLjAxMy4yMy0uMDEyLjI5NC0uMDIuNjA1LS4wMjMuOTNhNDUuMyA0NS4zIDAgMCAwIC4wMDYgMS4xNTdjLjAwOS4zNy4wMjUuNzU1LjA0NSAxLjE0OC4wMi4zMzYuMDQyLjY3NS4wNyAxLjAyMmwuMDAyLjAzOS4wMDYuMDA0Yy4wMDMuMDIzLjAwNy4wNS4wMDYuMDc2LjAzMy4zNjguMDY0LjczOS4xMDcgMS4xMTVhMzQuNDkzIDM0LjQ5MyAwIDAgMCAuMzAzIDIuMTI1Yy4wMS4wNjQuMDI0LjEzMS4wMzUuMTk1YTIzLjQxOCAyMy40MTggMCAwIDAgLjU0NyAyLjMyYy4wNy4yMzcuMTQuNDY0LjIxLjY4LjA2My4xODIuMTMuMzY1LjE5NC41NDUuMTU1LjQyMi4zMjcuODMyLjUxMiAxLjIzMmwuMDA2LjAwNGEuMzE4LjMxOCAwIDAgMCAuMDIuMDVjLjIyNS40ODUuNDc1Ljk1Ljc1NSAxLjM5NS4wMS4wMTMuMDIuMDMzLjAzLjA0Ny0uNDU1LS4xODMtMS4yNTktLjA5OC0xLjI1My0uMDk3LjgzLjI4OCAxLjU1Ny42NCAyLjAxNiAxLjE3NS0uMTgzLjItLjUyMy4zNTItLjk1My40NzcuNTk0LjA2NC45MjQtLjAzOSAxLjA0NS0uMDkyLS4zMS4yNi0uNDgzLjczMi0uNjM1IDEuMjQuMzUtLjU3LjY5Ni0uOTQ5IDEuMDMzLTEuMDk0LjA3OC4yNTguMTYyLjUyNC4yNDQuNzg4QTE0Ny41MzIgMTQ3LjUzMiAwIDAgMCA1LjE1NyAyNGEuNTYuNTYgMCAwIDAgLjQzLS4zMTJjLjEzLS4yODIuODMtMS43NzUgMS45MDgtMy44NzUuNDEzIDEuMzAzLjg4IDIuNjc5IDEuMzg2IDQuMTA5YS40OTQuNDk0IDAgMCAwIC4wNzYtLjQ2NSAxMDMuNzM1IDEwMy43MzUgMCAwIDEtMS4zMDgtMy45NDVjLjE1NC0uMjk5LjMxNi0uNjEyLjQ4NC0uOTMyLjEyNS4wNC4yNTUuMDk0LjM4OS4xNTUuMjAzLjE4Ni4zNTIuNDkxLjQ4Mi44NGExLjUxNSAxLjUxNSAwIDAgMC0uMzM0LTEuMDk4YzEuMzM1LjI1OCAyLjU0Ny4wOSAzLjI4Ny0uODFhMy45NyAzLjk3IDAgMCAwIC4xOTItLjI1OGMtLjMyNS4zMDQtLjY4Mi40MDQtMS4zMTMuMjczLjk5Ni0uMjgxIDEuNTIzLS42MTcgMi4wMzUtMS4yMi4xMi0uMTQ1LjI0NC0uMzAzLjM3MS0uNDgtLjk0My43MjItMS45MjcuODIyLTIuOS40OTNsLS4wNDUtLjAxOGMuOTE0LjAyIDIuMjAzLS40NzQgMy4wOTItMS4xODkuNDEtLjMzLjc5Ni0uNzMgMS4xNy0xLjIxLjI4LS4zNTkuNTUtLjc2LjgyLTEuMjE2LjIzNC0uMzkzLjQ2OC0uODI0LjctMS4yOTNhMi44MyAyLjgzIDAgMCAxLS43NC4xMzdsLS4xNDQuMDA4Yy0uMDQ4LjAwMi0uMDkzIDAtLjE0Ni4wMDIuODg1LS4xOTggMS41LS43NCAxLjk5NC0xLjQ0Ny0uMjQuMTE3LS42MjguMjYyLTEuMDcuMjk3LS4wNTguMDA2LS4xMi4wMDYtLjE4Mi4wMDYtLjAxMy0uMDAyLS4wMjggMC0uMDQ3LS4wMDIuMzA2LS4wNzguNTc0LS4xNzguODEtLjMwOWEzLjM2MyAzLjM2MyAwIDAgMCAuMzU4LS4yMzZjLjA0NC0uMDM3LjA4OC0uMDcuMTMtLjEwNi4wOTktLjA4Ni4xOTMtLjE4LjI4LS4yODcuMDI4LS4wMzQuMDU2LS4wNjMuMDgtLjA5OC4wMzYtLjA1LjA3My0uMDk4LjEwNC0uMTQ2YTguMzg4IDguMzg4IDAgMCAwIC41MS0uODI4Yy4wMTUtLjAzMS4wMzItLjA1Ny4wNDYtLjA4OC4wNC0uMDg0LjA4LS4xNi4xMS0uMjI3LjA0Mi0uMDk5LjA3NC0uMTc5LjA5Mi0uMjM4YS41MTUuNTE1IDAgMCAxLS4xMDguMDUxYy0uMjczLjExMi0uNzI3LjE4Ny0xLjA4Ni4yMDEtLjAwNCAwLS4wMDggMC0uMDEzLjAwNGgtLjA2N2MuNzItLjIxNCAxLjA2Ny0uNDUgMS40MjItLjgxOGExMy44ODMgMTMuODgzIDAgMCAwIDEuMTU0LTEuNDI4Yy4yNjQtLjM3LjUwNS0uNzM4LjY5Mi0xLjA3MmE2LjUgNi41IDAgMCAwIC4yOTgtLjU5MmMuMDY2LS4xNTcuMTIyLS4zMDUuMTcyLS40NS0uNDY2LjAxLS45ODYuMDExLTEuNDggMCAuNDk1LjAxIDEuMDE1LjAwNyAxLjQ4NC0uMDA1LjUtMS40ODUuMDYzLTIuMjYyLjA2My0yLjI2MnMtLjUyNi0xLjIxMi0xLjQtLjg1MWMtLjQyNi4xNzUtMS4xNzIuNzMtMi4wODMgMS41NmwuNTE0IDEuNDVhMTcuNTYxIDE3LjU2MSAwIDAgMSAxLjcwMy0xLjYwMmMtLjI1Ny4yMi0uODA3LjcyNi0xLjYxNSAxLjY0NC0uMjU2LjI5LS41MzcuNjI0LS44NDQuOTk3LS4wMTcuMDItLjAzNS4wMzgtLjA0Ny4wNmE1MS40MzUgNTEuNDM1IDAgMCAwLTEuNjY2IDIuMTg3Yy0uMjQ4LjM0LS40OTguNzA0LS43NjUgMS4wODhoLS4wMTZjLjAwMi4wMi0uMDA0LjAyOC0uMDEuMDMybC0uMTAxLjE1MmMtLjEwNC4xNTUtLjIxMy4zMS0uMzE4LjQ3bC0uMzUyLjUzNGMtLjA2MS4wOS0uMTI0LjE4MS0uMTg2LjI3Ny0uMTg0LjI4Mi0uMzY3LjU3My0uNTU4Ljg3M2E5Ny4zNTEgOTcuMzUxIDAgMCAwLTEuNDI4IDIuMzM4IDk2Ljg2NiA5Ni44NjYgMCAwIDAtMS4zNDEgMi4zNDNjLS4wMTIuMDE3LS4wMi4wNC0uMDM0LjA1N2ExOTcuMjU2IDE5Ny4yNTYgMCAwIDAtLjY2OCAxLjIyM2wtLjA5Ny4xODFjLS4xNy4zMTgtLjM0Ni42NDItLjUyLjk3OSAwIC4wMDQtLjAwNS4wMDgtLjAwNi4wMTMtLjAyNi4wNDgtLjA1LjA5My0uMDcyLjE0MS0uMTE3LjIyMi0uMjE4LjQyNC0uNDUuODdhMS4zNTIgMS4zNTIgMCAwIDAtLjIzMy0uMTgybC4zNDUtLjY1Yy4wNDctLjA4OS4wOTYtLjE3Ny4xNDMtLjI3bC4wNC0uMDc3LjU0Ni0xLjAwMS4xMy0uMjMzdi0uMDA2bC0uMDAxLS4wMDZjLjE2OS0uMzEuMzQ1LS42Mi41Mi0uOTQuMDUxLS4wODcuMTAyLS4xNzMuMTUzLS4yNjUuMjI0LS4zOTUuNDU0LS43OTQuNjg0LTEuMTk3YTkxLjY4NSA5MS42ODUgMCAwIDEgMi4xMzUtMy41MDRjLjI0Ny0uMzg2LjUwMy0uNzcuNzU0LTEuMTUyLjA5Mi0uMTM4LjE4Mi0uMjcyLjI3OS0uNDFhNzIuOSA3Mi45IDAgMCAxIC40OC0uNzAxYy4wMDctLjAxMi4wMTktLjAyNC4wMjYtLjAzN2guMDA2Yy4yNi0uMzU2LjUxNy0uNzEzLjc3My0xLjA2NS4yNzgtLjM3My41NTQtLjczNS44My0xLjA5YTMxLjA3NSAzMS4wNzUgMCAwIDEgMS43NzctMi4wNzVsLS41MTUtMS40NDZjLS4wNi4wNTctLjEyNi4xMTYtLjE5Mi4xNzhhMzIuMzcgMzIuMzcgMCAwIDAtLjc1OC43MjljLS4yOTUuMjk0LS41OTcuNjA2LS45MTIuOTM1YTQ2LjAzMiA0Ni4wMzIgMCAwIDAtMS42MzIgMS44MzhsLS4wMy4wMzMuMDAyLjAwOGMtLjAxNy4wMi0uMDMzLjA0NC0uMDU0LjA2NC0uMjY2LjMyMy0uNTM4LjY0OS0uODAxLjk4NWEzOS4xMDUgMzkuMTA1IDAgMCAwLTEuNDQ1IDEuOTVjLS4wNDMuMDYtLjA4NS4xMjYtLjEyNy4xODZhMjYuNDU4IDI2LjQ1OCAwIDAgMC0xLjQwMyAyLjMwM2MtLjEzLjI0Ny0uMjU2LjQ4NS0uMzcuNzE1LS4wOTYuMTk1LS4xODcuMzk1LS4yNzguNTkxLS4yMS40NjMtLjM5OC45My0uNTY2IDEuMzk5bC4wMDIuMDA2YS4zNi4zNiAwIDAgMC0uMDI2LjA1OGMtLjEwOC4zMDMtLjIwMy42MDgtLjI5LjkxNC0uMTQuMTc0LS4zMDIuMzI1LS40ODMuNDZhMy41MDUgMy41MDUgMCAwIDAtLjEzMS0uMTUzIDUuMTQ4IDUuMTQ4IDAgMCAwIC44MjQtMi4yMTEgNi40IDYuNCAwIDAgMC0uMDE2LTEuNDg4Yy0uMDQ2LS40LS4xMjYtLjgyLS4yMzgtMS4yNzQtLjA5Ny0uMzkzLS4yMTctLjgxLS4zNjMtMS4yNDgtLjA5MS4xODUtLjIyLjM2Ny0uMzc5LjU0NWwtLjA4Ni4wOTRjLS4wMjkuMDMyLS4wNi4wNi0uMDkyLjA5NC40MzQtLjY3NC40ODYtMS4zOTcuMzU4LTIuMTQ4YTIuNzIyIDIuNzIyIDAgMCAxLS40OS44NWMtLjAzMy4wMzgtLjA3Mi4wNzctLjExLjExNi0uMDEuMDA3LS4wMTkuMDE4LS4wMzMuMDI4LjE0NC0uMjQuMjUtLjQ2Ny4zMTgtLjY5OGExLjI5IDEuMjkgMCAwIDAgLjA0LS4xNDYgMi44NSAyLjg1IDAgMCAwIC4wMzgtLjIyNWwuMDE4LS4xNDZhMi4xMSAyLjExIDAgMCAwLS4wMDItLjM1NGMtLjAwMy0uMDQtLjAwNC0uMDc2LS4wMS0uMTEzLS4wMS0uMDU1LS4wMTYtLjEwNS0uMDI3LS4xNTRhNy40MTYgNy40MTYgMCAwIDAtLjE5My0uODRjLS4wMS0uMDI4LS4wMTUtLjA1Ni0uMDI2LS4wODQtLjAyNy0uMDc5LS4wNDgtLjE0OS0uMDcyLS4yMDlhMi4xIDIuMSAwIDAgMC0uMDktLjIwOS40NTUuNDU1IDAgMCAxLS4wMzUuMWMtLjEwMi4yNC0uMzQuNTctLjU1Ny44LS4wMDMuMDAzLS4wMDcuMDA1LS4wMDcuMDFsLS4wNC4wNDNjLjMxOC0uNTguMzktLjk0Ni4zODUtMS4zOThhMTIuMjc0IDEyLjI3NCAwIDAgMC0uMTYtMS42MTUgMTAuNjggMTAuNjggMCAwIDAtLjIzMi0xLjEwNCA1Ljg1MyA1Ljg1MyAwIDAgMC0uMTgtLjU1OCA2LjMzNyA2LjMzNyAwIDAgMC0uMTcyLS4zOTEgMjYuMTggMjYuMTggMCAwIDAgLjAwMi0uMDA0QzUuNTc2LjM0MSA0LjgyLjEyNCA0LjgyLjEyNHMtLjI3LS4xMS0uNTgyLS4xMjN6bTMuMzggMTUuNzgzbC4wMzIuMDgydi4wMDJjLS4wNi4wMzMtLjExNi4wNjctLjE3OC4wOTctLjAxMi4wMDQtLjAyNC4wMTItLjAzOS4wMThhMi40MSAyLjQxIDAgMCAwIC4xODYtLjJ6bS0uNjAzIDEuNjI2Yy4xMy4xMzYuMjUuMjQyLjM1NC4zMmwuMDcuMjI3YTEuODY2IDEuODY2IDAgMCAwLS4yNDYuMDUzbC0uMDMtLjA5OGMtLjAyNC0uMDg0LS4wNDgtLjE3LS4wNzYtLjI1N2wtLjAyMS0uMDczem0uMjYuODc1YTIuMzQgMi4zNCAwIDAgMSAuMjcxLjAxbC4wNy4yMjlhLjc3OC43NzggMCAwIDEgLjI0Ny0uMDA0bC0uMzI2LjYyN2ExMjcuNjQzIDEyNy42NDMgMCAwIDEtLjI2Mi0uODYyeiIvPjwvc3ZnPg==",
     name: "Apache Maven",
     color: "#C71A36"
   },
 
   hibernate: {
-    icon: "./assets/hibernate.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNTk2NjZDIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+SGliZXJuYXRlPC90aXRsZT48cGF0aCBkPSJNNS4zNjUgMEw5Ljk4IDcuOTk0aDguOTVMMTQuMzEgMEg1LjM2NnptLS40MzEuMjQ4TC40NiA3Ljk5NGw0LjYxMyA4LjAwOEw5LjU1IDguMjQgNC45MzQuMjQ4em0xMy45OTIgNy43NWwtNC40NzUgNy43NiA0LjYxNyA3Ljk5MiA0LjQ3MS03Ljc0NC00LjYxMy04LjAwOHptLTQuOTA1IDguMDA2bC04Ljk1LjAwMkw5LjY4OCAyNGg4Ljk0NmwtNC42MTUtNy45OTQuMDAxLS4wMDJaIi8+PC9zdmc+",
     name: "Hibernate",
     color: "#59666C"
   },
 
   tailwind: {
-    icon: "./assets/tailwindcss.svg",
+    icon: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDZCNkQ0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+VGFpbHdpbmQgQ1NTPC90aXRsZT48cGF0aCBkPSJNMTIuMDAxLDQuOGMtMy4yLDAtNS4yLDEuNi02LDQuOGMxLjItMS42LDIuNi0yLjIsNC4yLTEuOGMwLjkxMywwLjIyOCwxLjU2NSwwLjg5LDIuMjg4LDEuNjI0IEMxMy42NjYsMTAuNjE4LDE1LjAyNywxMiwxOC4wMDEsMTJjMy4yLDAsNS4yLTEuNiw2LTQuOGMtMS4yLDEuNi0yLjYsMi4yLTQuMiwxLjhjLTAuOTEzLTAuMjI4LTEuNTY1LTAuODktMi4yODgtMS42MjQgQzE2LjMzNyw2LjE4MiwxNC45NzYsNC44LDEyLjAwMSw0Ljh6IE02LjAwMSwxMmMtMy4yLDAtNS4yLDEuNi02LDQuOGMxLjItMS42LDIuNi0yLjIsNC4yLTEuOGMwLjkxMywwLjIyOCwxLjU2NSwwLjg5LDIuMjg4LDEuNjI0IGMxLjE3NywxLjE5NCwyLjUzOCwyLjU3Niw1LjUxMiwyLjU3NmMzLjIsMCw1LjItMS42LDYtNC44Yy0xLjIsMS42LTIuNiwyLjItNC4yLDEuOGMtMC45MTMtMC4yMjgtMS41NjUtMC44OS0yLjI4OC0xLjYyNCBDMTAuMzM3LDEzLjM4Miw4Ljk3NiwxMiw2LjAwMSwxMnoiLz48L3N2Zz4=",
     name: "Tailwind CSS",
     color: "#06B6D4"
   }
@@ -875,7 +972,7 @@ function makeGlow(radius,color,intensity=1,power=3){
 // Planets — all use the day/night shader with data.texture
 const planetMeshes = [];
 const texLoader = new THREE.TextureLoader();
-const SPEC_TEX = "./textures/earth_spec.tif";
+const SPEC_TEX = "./textures/earth_spec.png";
 
 function loadTex(path) {
   const t = texLoader.load(path, undefined, undefined, ()=>{});
@@ -1038,44 +1135,25 @@ let currentGallery=[]; let lbIdx=0;
 
 function makeBadges(d, container) {
   const sLbl = currentLang==='en' ? STATUS_EN[d.status]||d.status : d.status;
-  let html = `<span class="badge ${STATUS_CLS[d.status]||'s-locked'}">${sLbl}</span>`;
+  let html = d.status ? `<span class="badge ${STATUS_CLS[d.status]||'s-locked'}">${sLbl}</span>` : "";
   d.tags.forEach(t => html+=`<span class="badge ${TAG_CLS[t]||''}">${t}</span>`);
   container.innerHTML = html;
 }
 
-function makeTechIcons(d, container, modal = false) {
-  if (modal) {
-    container.innerHTML = d.tech.map(k => {
-      const m = TECH_MAP[k];
-      if (!m) return '';
-
-      return `
-        <div class="modal-tech-chip">
-          <div class="tech-icon" style="color:${m.color}">
-            <img src="${m.icon}" alt="${m.name}">
-          </div>
-          <span>${m.name}</span>
-        </div>
-      `;
-    }).join('');
-  } else {
-    container.innerHTML = d.tech.map(k => {
-      const m = TECH_MAP[k];
-      if (!m) return '';
-
-      return `
-        <div
-          class="tech-icon"
-          title="${m.name}"
-          style="color:${m.color}"
-        >
-          <img src="${m.icon}" alt="${m.name}">
-        </div>
-      `;
-    }).join('');
-  }
+// Central skills inventory. Edit categories and basic flags here.
+const SKILL_CATEGORIES = [
+  {nl:"Programmeertalen", en:"Programming languages", keys:["csharp","java","kotlin","ts","js","php","sql","python","cpp"]},
+  {nl:"Frontend & mobile", en:"Frontend & mobile", keys:["html","css","vue","react","rn","expo","tailwind","three"]},
+  {nl:"Backend & frameworks", en:"Backend & frameworks", keys:["sb","ktor","laravel","hibernate","wordpress"]},
+  {nl:"Databases", en:"Databases", keys:["pgsql","mysql"]},
+  {nl:"Development & tooling", en:"Development & tooling", keys:["git","github","gitlab","apache","podman","figma"]}
+];
+const BASIC_SKILLS = new Set(["python","cpp"]);
+function renderSkills(){
+ const en=currentLang==='en';
+ return SKILL_CATEGORIES.map(c=>`<section class="skill-category"><h3>${en?c.en:c.nl}</h3><div class="skill-grid">${c.keys.map(k=>{const m=TECH_MAP[k];return `<div class="skill-card"><img src="${m.icon}" alt="" ${k==='three'?'style="filter:invert(1)"':''} onerror="this.hidden=true"><span>${m.name}${BASIC_SKILLS.has(k)?`<small>${en?'Basic':'Basis'}</small>`:''}</span></div>`;}).join('')}</div></section>`).join('')+`<section class="skill-category"><h3>AI & Research</h3><div class="skill-grid">${['Prompt Engineering','LLM Integration','Prompt Injection','LLM Security','Intent Extraction','Query Enrichment','Model Evaluation'].map(n=>`<div class="skill-card">${n}</div>`).join('')}</div></section>`;
 }
-
+window.openSkills = function(){modalIndex=roadmap.findIndex(d=>d.title==='Technical Expertise');window.openModal();};
 function makeLinks(d, container, modal=false) {
   if(modal) {
     let html='';
@@ -1100,7 +1178,8 @@ function updatePanel(index, force=false) {
   document.getElementById("planetYear").innerText=d.year;
   makeBadges(d, document.getElementById("badgeRow"));
   document.getElementById("planetDescription").innerText=d.desc[currentLang]||d.desc.nl;
-  makeTechIcons(d, document.getElementById("techStack"), false);
+  document.getElementById("detailsBtn").querySelector(".nl").textContent = d.title === "Technical Expertise" ? "Bekijk tech stack" : "Meer details";
+  document.getElementById("detailsBtn").querySelector(".en").textContent = d.title === "Technical Expertise" ? "Explore tech stack" : "More details";
   makeLinks(d, document.getElementById("linksRow"), false);
 
   const shots=document.getElementById("screenshots");
@@ -1125,8 +1204,10 @@ updatePanel(1); // 0 is intro planet, start panel on first project
 // ════════════════════════════════════════
 // MODAL
 // ════════════════════════════════════════
+let modalIndex = null;
 window.openModal = function() {
-  const d=roadmap[currentPanelIndex];
+  const d=roadmap[modalIndex ?? currentPanelIndex];
+  modalIndex = roadmap.indexOf(d);
   const overlay=document.getElementById("modalOverlay");
 
   document.getElementById("modalTitle").innerText=d.title;
@@ -1136,7 +1217,9 @@ window.openModal = function() {
   const longD = d.longDesc?.[currentLang]||d.longDesc?.nl||d.desc[currentLang]||d.desc.nl;
   document.getElementById("modalDesc").innerText=longD;
 
-  makeTechIcons(d, document.getElementById("modalTech"), true);
+  const tech = document.getElementById("modalTech");
+  tech.hidden = d.title !== "Technical Expertise";
+  tech.innerHTML = tech.hidden ? "" : renderSkills();
 
   const screensBlock=document.getElementById("modalScreensBlock");
   const modalScreens=document.getElementById("modalScreens");
@@ -1155,6 +1238,7 @@ window.openModal = function() {
 };
 
 window.closeModal = function() {
+  modalIndex = null;
   document.getElementById("modalOverlay").classList.remove("active");
   document.body.style.overflow='';
 };
@@ -1211,7 +1295,7 @@ window.mobileNav=dir=>jumpToPlanet(mobileIndex+dir);
 let touchStartX=0,touchStartY=0;
 document.addEventListener("touchstart",e=>{ touchStartX=e.touches[0].clientX; touchStartY=e.touches[0].clientY; },{passive:true});
 document.addEventListener("touchend",e=>{
-  if(!isMobile()) return;
+  if(!isMobile() || document.body.classList.contains("classic") || document.querySelector(".modal-overlay.active,.contact-overlay.active,.lightbox-overlay.active")) return;
   const dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;
   if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>44) jumpToPlanet(mobileIndex+(dx<0?1:-1));
 },{passive:true});
@@ -1219,8 +1303,22 @@ document.addEventListener("touchend",e=>{
 // ════════════════════════════════════════
 // ANIMATE
 // ════════════════════════════════════════
+function renderClassic(){
+ const root=document.getElementById('classicView'); const en=currentLang==='en';
+ root.innerHTML=`<h1 class="classic-heading">${en?'Professional portfolio':'Professioneel portfolio'}</h1><p>Software Engineering · Full-Stack Development · Applied AI</p>`;
+ for(const [label,items] of [[en?'Experience & research':'Ervaring & onderzoek',roadmap.slice(1,5)],[en?'Education & expertise':'Opleiding & expertise',roadmap.slice(5,7)],[en?'Selected academic projects':'Geselecteerde schoolprojecten',roadmap.slice(7)]]){
+ const h=document.createElement('h2');h.className='classic-heading';h.textContent=label;root.appendChild(h);const grid=document.createElement('div');grid.className='classic-grid';root.appendChild(grid);
+ for(const d of items){const card=document.createElement('article');card.className='classic-card';card.innerHTML=`<img src="${d.texture}" alt=""><h3>${d.title}</h3><p>${d.year}</p><p>${d.desc[currentLang]}</p><button class="details-btn">${en?'More details':'Meer details'}</button>`;card.querySelector('button').onclick=()=>{updatePanel(roadmap.indexOf(d));window.openModal();};grid.appendChild(card);}
+ }
+ const skills=document.createElement('section');skills.className='classic-skills';skills.innerHTML=`<h2 class="classic-heading">Technical Expertise</h2>${renderSkills()}`;root.appendChild(skills);
+ document.getElementById('viewToggle').textContent=document.body.classList.contains('classic')?'Galaxy view':'Classic view';
+}
+window.toggleClassic=function(){document.body.classList.toggle('classic');renderClassic();};
+renderClassic();
+document.addEventListener('keydown',e=>{if(document.body.classList.contains('classic')||document.querySelector('.modal-overlay.active,.contact-overlay.active,.lightbox-overlay.active')||['BUTTON','A','INPUT'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const idx=isMobile()?mobileIndex:Math.round((window.scrollY/(document.body.scrollHeight-innerHeight)||0)*(roadmap.length-1));jumpToPlanet(idx+(e.key==='ArrowRight'?1:-1));}});
 function animate(){
   requestAnimationFrame(animate);
+  if(document.body.classList.contains("classic")) return;
   let sp;
   if(isMobile()){
     if(mobileTweening){ mobileScrollProgress+=(mobileTargetProgress-mobileScrollProgress)*.07; if(Math.abs(mobileScrollProgress-mobileTargetProgress)<.0005){mobileScrollProgress=mobileTargetProgress;mobileTweening=false;} }
