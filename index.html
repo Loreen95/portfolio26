@@ -626,9 +626,23 @@ window.setLang = function(lang) {
   document.getElementById('btnEN').classList.toggle('active', lang==='en');
   updatePanel(currentPanelIndex, true);
   renderClassic();
+
+  document.querySelectorAll(".planet-item").forEach(item => {
+    const index = Number(item.dataset.index);
+    item.querySelector(".planet-info p").textContent =
+            localize(roadmap[index].year, currentLang);
+  });
   document.documentElement.lang = lang;
   if(document.getElementById('modalOverlay').classList.contains('active')) openModal();
 };
+
+function localize(value, lang) {
+  if (value !== null && typeof value === "object") {
+    return value[lang] ?? value.en ?? value.nl ?? "";
+  }
+
+  return value ?? "";
+}
 
 // ════════════════════════════════════════
 // DATA
@@ -637,7 +651,7 @@ const roadmap = [
 {
     title: "Intro",
     isIntro: true,
-    year: { nl: "", en: "" },
+    year: "",
     status: null,
     tags: [],
     desc: { nl: "", en: "" },
@@ -654,7 +668,7 @@ const roadmap = [
 {"title": "AI & LLM Security", "isIntro": false, "year": "2026", "status": "Voltooid", "tags": ["Researcher", "Backend"], "desc": {"nl": "Praktijkgericht onderzoek naar promptinjecties en LLM-veiligheid.", "en": "Applied research into prompt injection and LLM security."}, "longDesc": {"nl": "Onderzoek naar aanvalsvectoren, mitigaties en de invloed op nauwkeurigheid bij gestructureerde intent-extractie. Een eigen testomgeving ondersteunt herhaalbare evaluaties. Resultaten en interne details worden alleen gedeeld na toestemming.", "en": "Research into attack vectors, mitigations and their impact on accuracy in structured intent extraction. A dedicated test environment supports repeatable evaluations. Results and internal details are shared only with permission."}, "github": null, "gitlab": null, "live": null, "glow": "#b88fff", "color": "#1e1040", "size": 6, "texture": "./textures/purpleplanet_day.png", "position": {"x": 18, "y": -2, "z": -95}, "screenshots": []},
 {"title": "SowiesoDigital", "isIntro": false, "year": "2024", "status": "Voltooid", "tags": ["Fullstack"], "desc": {"nl": "Software Developer-stage: webdevelopment en klantcommunicatie.", "en": "Software developer internship: web development and client communication."}, "longDesc": {"nl": "Onderhoud en uitbreiding van websites. Aanspreekpunt voor klanten en communicatie met het ontwikkelteam.", "en": "Maintained and extended websites. Acted as a client contact and communicated with the development team."}, "github": null, "gitlab": null, "live": null, "glow": "#c89b63", "color": "#1e1040", "size": 6, "texture": "./textures/arrakis_day.png", "position": {"x": -18, "y": 2, "z": -120}, "screenshots": []},
 {"title": "Your Future Academy", "isIntro": false, "year": "2022–2023", "status": "Voltooid", "tags": ["Fullstack", "Team"], "desc": {"nl": "Oriënterende stage als docent en softwareontwikkelaar.", "en": "Exploratory internship in teaching and software development."}, "longDesc": {"nl": "Software ontwikkeld en studenten ondersteund bij hun studie en het leren programmeren.", "en": "Developed software and supported students in their studies and learning to code."}, "github": null, "gitlab": null, "live": null, "glow": "#ff8855", "color": "#1e1040", "size": 6, "texture": "./textures/redplanet_day.png", "position": {"x": 36, "y": 2, "z": -145}, "screenshots": []},
-{"title": "Education", "isIntro": false, "year": {"nl": "2021–heden", "en": "2021-now"}, "status": "Actief", "tags": ["Researcher"], "desc": {"nl": "HBO-ICT Software Engineering en MBO-4 Software Developer.", "en": "HBO-ICT Software Engineering and MBO-4 Software Developer."}, "longDesc": {"nl": "Hogeschool van Amsterdam (2024–heden): Software Engineering, propedeuse cum laude, profielstudio Creative Technologist. Nova College (2021–2024): MBO-4 Software Developer. Aanvullend: VWO Informatica en Engels, HAVO Duits, Cambridge CAE en TechGrounds.", "en": "Amsterdam University of Applied Sciences (2024–present): Software Engineering, first-year diploma cum laude, Creative Technologist profile studio. Nova College (2021–2024): MBO-4 Software Developer. Additional studies: VWO Computer Science and English, HAVO German, Cambridge CAE and TechGrounds."}, "github": null, "gitlab": null, "live": null, "glow": "#6ec5ff", "color": "#1e1040", "size": 6, "texture": "./textures/faction_earth.png", "position": {"x": -36, "y": -2, "z": -190}, "screenshots": []},
+{"title": "Education", "isIntro": false, "year": {"nl": "2021–heden", "en": "2021–present"}, "status": "Actief", "tags": ["Researcher"], "desc": {"nl": "HBO-ICT Software Engineering en MBO-4 Software Developer.", "en": "HBO-ICT Software Engineering and MBO-4 Software Developer."}, "longDesc": {"nl": "Hogeschool van Amsterdam (2024–heden): Software Engineering, propedeuse cum laude, profielstudio Creative Technologist. Nova College (2021–2024): MBO-4 Software Developer. Aanvullend: VWO Informatica en Engels, HAVO Duits, Cambridge CAE en TechGrounds.", "en": "Amsterdam University of Applied Sciences (2024–present): Software Engineering, first-year diploma cum laude, Creative Technologist profile studio. Nova College (2021–2024): MBO-4 Software Developer. Additional studies: VWO Computer Science and English, HAVO German, Cambridge CAE and TechGrounds."}, "github": null, "gitlab": null, "live": null, "glow": "#6ec5ff", "color": "#1e1040", "size": 6, "texture": "./textures/faction_earth.png", "position": {"x": -36, "y": -2, "z": -190}, "screenshots": []},
 {"title": "Technical Expertise", "isIntro": false, "year": "2026", "status": "Actief", "tags": ["Fullstack", "Backend"], "desc": {"nl": "Programmeertalen, frameworks, tooling en AI.", "en": "Languages, frameworks, tooling and AI."}, "longDesc": {"nl":"Een overzicht van mijn technische kennis en ervaring uit opleiding, projecten en werk. De technologieën zijn niet gekoppeld aan specifieke werkgevers.","en":"An overview of my technical knowledge and experience across education, projects and work. Technologies are not attributed to specific employers."}, "github": null, "gitlab": null, "live": null, "glow": "#6ec5ff", "color": "#1e1040", "size": 6, "texture": "./textures/neptune_day.png", "position": {"x": 12, "y": 0, "z": -240}, "screenshots": []},
 {
     title: "Linder",
@@ -1107,7 +1121,7 @@ const planetList=document.getElementById("planetList");
 roadmap.forEach((p,i)=>{
   if(p.isIntro) return; // skip intro planet in right nav
   const item=document.createElement("div"); item.className="planet-item"; item.dataset.index=i;
-  item.innerHTML=`<img class="planet-dot" src="${p.texture}" style="object-fit:cover;" /><div class="planet-info"><h4>${p.title}</h4><p>${p.year}</p></div>`;
+  item.innerHTML=`<img class="planet-dot" src="${p.texture}" style="object-fit:cover;" /><div class="planet-info"><h4>${p.title}</h4><p>${localize(p.year, currentLang)}</p></div>`;
   item.addEventListener("click",()=>jumpToPlanet(i));
   planetList.appendChild(item);
 });
@@ -1175,7 +1189,7 @@ function updatePanel(index, force=false) {
   currentPanelIndex=index;
   const d=roadmap[index];
   document.getElementById("planetTitle").innerText=d.title;
-  document.getElementById("planetYear").innerText=d.year;
+  document.getElementById("planetYear").innerText = localize(d.year, currentLang);
   makeBadges(d, document.getElementById("badgeRow"));
   document.getElementById("planetDescription").innerText=d.desc[currentLang]||d.desc.nl;
   document.getElementById("detailsBtn").querySelector(".nl").textContent = d.title === "Technical Expertise" ? "Bekijk tech stack" : "Meer details";
@@ -1211,7 +1225,7 @@ window.openModal = function() {
   const overlay=document.getElementById("modalOverlay");
 
   document.getElementById("modalTitle").innerText=d.title;
-  document.getElementById("modalYear").innerText=d.year;
+  document.getElementById("modalYear").innerText = localize(d.year, currentLang);
   makeBadges(d, document.getElementById("modalBadges"));
 
   const longD = d.longDesc?.[currentLang]||d.longDesc?.nl||d.desc[currentLang]||d.desc.nl;
@@ -1308,7 +1322,7 @@ function renderClassic(){
  root.innerHTML=`<h1 class="classic-heading">${en?'Professional portfolio':'Professioneel portfolio'}</h1><p>Software Engineering · Full-Stack Development · Applied AI</p>`;
  for(const [label,items] of [[en?'Experience & research':'Ervaring & onderzoek',roadmap.slice(1,5)],[en?'Education & expertise':'Opleiding & expertise',roadmap.slice(5,7)],[en?'Selected academic projects':'Geselecteerde schoolprojecten',roadmap.slice(7)]]){
  const h=document.createElement('h2');h.className='classic-heading';h.textContent=label;root.appendChild(h);const grid=document.createElement('div');grid.className='classic-grid';root.appendChild(grid);
- for(const d of items){const card=document.createElement('article');card.className='classic-card';card.innerHTML=`<img src="${d.texture}" alt=""><h3>${d.title}</h3><p>${d.year}</p><p>${d.desc[currentLang]}</p><button class="details-btn">${en?'More details':'Meer details'}</button>`;card.querySelector('button').onclick=()=>{updatePanel(roadmap.indexOf(d));window.openModal();};grid.appendChild(card);}
+ for(const d of items){const card=document.createElement('article');card.className='classic-card';card.innerHTML=`<img src="${d.texture}" alt=""><h3>${d.title}</h3><p>${localize(d.year, currentLang)}</p><p>${d.desc[currentLang]}</p><button class="details-btn">${en?'More details':'Meer details'}</button>`;card.querySelector('button').onclick=()=>{updatePanel(roadmap.indexOf(d));window.openModal();};grid.appendChild(card);}
  }
  const skills=document.createElement('section');skills.className='classic-skills';skills.innerHTML=`<h2 class="classic-heading">Technical Expertise</h2>${renderSkills()}`;root.appendChild(skills);
  document.getElementById('viewToggle').textContent=document.body.classList.contains('classic')?'Galaxy view':'Classic view';
